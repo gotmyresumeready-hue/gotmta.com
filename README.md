@@ -11,3 +11,4 @@ Refreshers, not certification. Free public safety information stays free.
 Contact: Gotmyresumeready@gmail.com
 
 © 2026 Making Trades Autonomously. All rights reserved. No license is granted to copy, reuse, or redistribute this site's content, artwork, or code.
+muse=gruffbadger 
