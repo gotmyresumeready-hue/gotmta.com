@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day Work Calendar — Got MTA | Making Trades Autonomously</title>
+<meta name="description" content="Mark the days you're free, get booked, get paid. Got MTA Day Work Calendar — trades work with no application fees. A safe worker is a better worker.">
+<style>
+:root{--hivis:#f5c400;--orange:#e85d04;--ink:#141414;--paper:#fffdf5;--muted:#5a5548;--line:#e5ddc4;--green:#1d7a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+header{background:var(--ink);color:#fff;padding:18px 16px 14px;border-bottom:6px solid var(--hivis)}
+header .brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hivis);font-weight:700}
+header h1{font-size:28px;line-height:1.1;margin:4px 0}
+header p{color:#e8e2d0;font-size:15px}
+header a{color:var(--hivis)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+.tabs{display:flex;gap:8px;margin:6px 0 16px}
+.tabs button{flex:1;padding:12px 6px;font-size:16px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer}
+.tabs button.active{background:var(--hivis)}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card h3{font-size:17px;margin:12px 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.note{background:#fff8db;border:1px dashed #c9a227;border-radius:10px;padding:12px;font-size:14px;margin-bottom:16px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head button{width:44px;height:44px;font-size:20px;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer;font-weight:700}
+.cal-head .month{font-size:19px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;padding:2px 0}
+.day{min-height:58px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:left;font:inherit;position:relative}
+.day .n{font-weight:800;font-size:16px}
+.day .c{font-size:11px;color:var(--green);font-weight:700;display:block;margin-top:2px}
+.day.today{outline:3px solid var(--orange);outline-offset:-1px}
+.day.selected{background:#fff3bf;border-color:var(--hivis)}
+.day.mine{background:#e6f4ea;border-color:var(--green)}
+.day.other{opacity:.35}
+.day:disabled{cursor:default}
+.bigbtn{display:block;width:100%;padding:16px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:var(--orange);color:#fff;cursor:pointer;margin-top:12px}
+.bigbtn.off{background:var(--green)}
+.bigbtn:disabled{background:#999;cursor:default}
+.counts{display:flex;gap:10px;margin-top:12px}
+.counts div{flex:1;text-align:center;background:#fff8db;border-radius:10px;padding:10px}
+.counts b{font-size:24px;display:block}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1.5px solid #bbb;border-radius:10px;background:#fff;font:inherit}
+.savebtn{display:block;width:100%;padding:14px;font-size:17px;font-weight:800;border:none;border-radius:12px;background:var(--ink);color:var(--hivis);cursor:pointer;margin-top:16px}
+.worker{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.worker b{font-size:17px}
+.tag{display:inline-block;background:var(--hivis);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:6px}
+.job{border-left:6px solid var(--orange)}
+.apply{display:inline-block;margin-top:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+footer{background:var(--ink);color:#e8e2d0;text-align:center;padding:22px 16px;font-size:15px}
+footer .line{color:var(--hivis);font-weight:800;font-size:17px}
+footer a{color:var(--hivis)}
+.empty{text-align:center;color:var(--muted);padding:18px 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🦡 GotMTA.com • Gruff Badger</div>
+  <h1>Day Work Calendar</h1>
+  <p>Mark the days you're free. Get booked, get paid. No application fees — ever.<br>
+  <strong>A safe worker is a better worker.</strong></p>
+</header>
+<main>
+  <div class="tabs" role="tablist">
+    <button id="tab-calendar" class="active" onclick="showTab('calendar')">Calendar</button>
+    <button id="tab-jobs" onclick="showTab('jobs')">Job Board</button>
+    <button id="tab-workers" onclick="showTab('workers')">Workers</button>
+  </div>
+
+  <div class="note"><strong>Straight talk:</strong> this calendar is live, and your profile and available days save on this device right now. Shared booking across all members — where companies see every worker in one place — is being wired up next. Nothing here is faked: the counts below are real entries from this device.</div>
+
+  <!-- CALENDAR -->
+  <section id="panel-calendar" class="panel active">
+    <div class="card">
+      <div class="cal-head">
+        <button onclick="moveMonth(-1)" aria-label="Previous month">‹</button>
+        <div class="month" id="monthLabel"></div>
+        <button onclick="moveMonth(1)" aria-label="Next month">›</button>
+      </div>
+      <div class="grid" id="calGrid"></div>
+      <div id="dayDetail"></div>
+    </div>
+
+    <div class="card">
+      <h2>Your tradesman profile</h2>
+      <p class="muted">Fill this in once. It's saved on this device and shown in the Workers list on the days you mark available. Companies pay you direct — Got MTA never touches your money.</p>
+      <label for="f-name">Name</label>
+      <input id="f-name" autocomplete="name" placeholder="Your name">
+      <label for="f-trade">Trade</label>
+      <input id="f-trade" placeholder="Welder, operator, laborer, mechanic…">
+      <label for="f-location">Location</label>
+      <input id="f-location" placeholder="City, state">
+      <label for="f-contact">Contact (email or phone)</label>
+      <input id="f-contact" autocomplete="email" placeholder="How a company reaches you">
+      <button class="savebtn" onclick="saveProfile()">Save my profile</button>
+      <p class="muted" id="profileMsg" style="margin-top:8px"></p>
+    </div>
+  </section>
+
+  <!-- JOB BOARD -->
+  <section id="panel-jobs" class="panel">
+    <div class="card job">
+      <h2>Underground Construction Hands — Nevada</h2>
+      <p><strong>Roles:</strong> Laborers, Operators, Leads, Foremen</p>
+      <p><strong>Pay:</strong> $30–$45/hr + $140/day per diem</p>
+      <p><strong>Schedule:</strong> Shift-based. Underground experience preferred.</p>
+      <p><strong>MSHA note:</strong> MSHA 40-hour underground is a plus. If yours isn't current, say so up front — don't hide it, just tell us.</p>
+      <a class="apply" href="mailto:gotmyresumeready@gmail.com?subject=Application%20%E2%80%94%20Underground%20Construction%20Hand%20(Nevada)">Apply by email</a>
+      <p class="muted" style="margin-top:8px">Email your resume plus a quick rundown of your underground experience to gotmyresumeready@gmail.com.</p>
+    </div>
+    <div class="card">
+      <h2>Companies: post day work</h2>
+      <p>Need hands for a day, a week, a hitch? Post it here and book tradespeople direct — no staffing-agency markup, and workers never pay an application fee.</p>
+      <a class="apply" href="mailto:gotmyresumeready@gmail.com?subject=Post%20day%20work%20on%20Got%20MTA">Post a job</a>
+      <p class="muted" style="margin-top:8px">Tell us the trade, the days, the place, and the pay. We'll put it on the board.</p>
+    </div>
+    <div class="card">
+      <h2>Jobs around the world</h2>
+      <p>Real trades jobs checked in South Africa, Australia, Canada, and the USA — direct employer links, no fees.</p>
+      <a class="apply" href="https://gotmta.com/jobs-around-the-world/">See worldwide jobs</a>
+    </div>
+  </section>
+
+  <!-- WORKERS -->
+  <section id="panel-workers" class="panel">
+    <div class="card">
+      <h2>Workers available</h2>
+      <p class="muted">Tradespeople who marked days available on this device. As shared booking rolls out, every member who marks a day shows here for companies.</p>
+      <div id="workerList" style="margin-top:12px"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="line">Safety ain't optional, genius.</div>
+  <p>Making Trades Autonomously • <a href="https://www.gotmta.com">gotmta.com</a><br>A safe worker is a better worker.</p>
+</footer>
+<script>
+var LS_PROFILE='gotmta_profile', LS_DAYS='gotmta_available_days';
+var view=new Date(); view.setDate(1);
+var selected=keyOf(new Date());
+function keyOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function profile(){return load(LS_PROFILE,null);}
+function days(){return load(LS_DAYS,[]);}
+function showTab(t){
+  ['calendar','jobs','workers'].forEach(function(x){
+    document.getElementById('panel-'+x).classList.toggle('active',x===t);
+    document.getElementById('tab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='workers')renderWorkers();
+}
+function moveMonth(n){view.setMonth(view.getMonth()+n);renderCal();}
+function renderCal(){
+  var y=view.getFullYear(),m=view.getMonth();
+  document.getElementById('monthLabel').textContent=view.toLocaleString('en-US',{month:'long',year:'numeric'});
+  var first=new Date(y,m,1), start=first.getDay(), dim=new Date(y,m+1,0).getDate();
+  var mine=days(), today=keyOf(new Date()), html='';
+  ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d){html+='<div class="dow">'+d+'</div>';});
+  for(var i=0;i<start;i++)html+='<div></div>';
+  for(var d=1;d<=dim;d++){
+    var dt=new Date(y,m,d), k=keyOf(dt), isMine=mine.indexOf(k)>-1;
+    var cls='day'+(k===today?' today':'')+(k===selected?' selected':'')+(isMine?' mine':'');
+    html+='<button class="'+cls+'" onclick="pickDay(\''+k+'\')"><span class="n">'+d+'</span>'+(isMine?'<span class="c">✓ available</span>':'')+'</button>';
+  }
+  document.getElementById('calGrid').innerHTML=html;
+  renderDetail();
+}
+function pickDay(k){selected=k;renderCal();}
+function fmtDay(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});}
+function renderDetail(){
+  var mine=days(), isMine=mine.indexOf(selected)>-1, p=profile();
+  var avail=isMine?1:0, reg=p?1:0;
+  var html='<h3>'+fmtDay(selected)+'</h3>'
+    +'<div class="counts"><div><b>'+avail+'</b>worker'+(avail===1?'':'s')+' available</div>'
+    +'<div><b>'+reg+'</b>registered on this device</div></div>';
+  if(!p){
+    html+='<p class="muted" style="margin-top:10px">Save your tradesman profile below first, then mark your days.</p>'
+      +'<button class="bigbtn" disabled>Mark me available this day</button>';
+  }else if(isMine){
+    html+='<button class="bigbtn off" onclick="toggleDay()">✓ You\'re marked available — tap to remove</button>';
+  }else{
+    html+='<button class="bigbtn" onclick="toggleDay()">Mark me available this day</button>';
+  }
+  document.getElementById('dayDetail').innerHTML=html;
+}
+function toggleDay(){
+  var mine=days(), i=mine.indexOf(selected);
+  if(i>-1)mine.splice(i,1);else mine.push(selected);
+  mine.sort();store(LS_DAYS,mine);renderCal();
+}
+function saveProfile(){
+  var p={name:val('f-name'),trade:val('f-trade'),location:val('f-location'),contact:val('f-contact')};
+  var msg=document.getElementById('profileMsg');
+  if(!p.name||!p.trade){msg.textContent='Name and trade are the minimum — fill those in and save again.';return;}
+  store(LS_PROFILE,p);
+  msg.textContent='Saved, '+p.name+'. Now tap a day above and mark yourself available.';
+  renderCal();
+}
+function val(id){return document.getElementById(id).value.trim();}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function renderWorkers(){
+  var p=profile(), mine=days(), el=document.getElementById('workerList');
+  if(!p||mine.length===0){
+    el.innerHTML='<div class="empty">No workers marked available yet on this device.<br>Be the first — save your profile and mark a day on the Calendar tab.</div>';
+    return;
+  }
+  var upcoming=mine.filter(function(k){return k>=keyOf(new Date());});
+  var list=(upcoming.length?upcoming:mine).map(fmtDay).join('<br>');
+  el.innerHTML='<div class="worker"><b>'+esc(p.name)+'</b><span class="tag">'+esc(p.trade)+'</span>'
+    +(p.location?'<div class="muted">'+esc(p.location)+'</div>':'')
+    +(p.contact?'<div class="muted">Contact: '+esc(p.contact)+'</div>':'')
+    +'<div style="margin-top:6px"><strong>Available:</strong><br>'+list+'</div></div>';
+}
+(function init(){
+  var p=profile();
+  if(p){document.getElementById('f-name').value=p.name||'';document.getElementById('f-trade').value=p.trade||'';
+    document.getElementById('f-location').value=p.location||'';document.getElementById('f-contact').value=p.contact||'';}
+  renderCal();
+})();
+</script>
+</body>
+</html>

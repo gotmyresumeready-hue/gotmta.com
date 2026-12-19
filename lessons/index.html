@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Got MTA — Safety Lessons, Quizzes &amp; Notes</title>
+<meta name="description" content="Eight plain-language safety refresher lessons from Got MTA (Making Trades Autonomously), with quizzes, score history and notes saved on your device.">
+<style>
+:root{
+  --ink:#1a1a1a; --paper:#fffdf5; --card:#ffffff;
+  --orange:#ff6a00; --orange-dark:#c24e00; --yellow:#ffd400; --yellow-soft:#fff3b0;
+  --line:#e5ddc8; --muted:#5a5546; --good:#146c2e; --bad:#b3261e; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
+a{color:var(--orange-dark)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+/* Header */
+header{background:#1a1a1a;color:#fff;border-bottom:8px solid var(--yellow)}
+.hwrap{max-width:880px;margin:0 auto;padding:28px 16px 24px}
+.brand{display:flex;align-items:center;gap:14px}
+.mascot{font-size:52px;line-height:1;background:var(--yellow);border:3px solid var(--orange);border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.brand h1{margin:0;font-size:clamp(28px,7vw,42px);letter-spacing:.5px;text-transform:uppercase}
+.brand h1 .mta{color:var(--yellow)}
+.tagline{margin:4px 0 0;color:#ffe98a;font-weight:600}
+.sub{margin:14px 0 0;color:#e8e8e8;max-width:62ch}
+.safety-line{margin:16px 0 0;display:inline-block;background:var(--orange);color:#fff;font-weight:800;padding:8px 14px;border-radius:999px;font-size:15px}
+/* Nav */
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+nav.toc a{background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:7px 13px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+nav.toc a:hover{background:var(--yellow-soft)}
+/* Cards & lessons */
+.notice{background:var(--yellow-soft);border:2px solid var(--yellow);border-left:8px solid var(--orange);border-radius:var(--radius);padding:14px 16px;margin:18px 0}
+.notice p{margin:0}
+section.lesson{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:20px;margin:22px 0;box-shadow:0 2px 0 var(--line)}
+.lesson .kicker{font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange-dark);margin:0}
+.lesson h2{margin:4px 0 8px;font-size:clamp(22px,5vw,28px)}
+.lesson h3{margin:18px 0 6px;font-size:18px}
+.lesson ul{margin:6px 0;padding-left:22px}
+.lesson li{margin:4px 0}
+.rule{background:#1a1a1a;color:var(--yellow);font-weight:800;border-radius:10px;padding:10px 14px;margin:14px 0 0}
+.disclaimer{font-size:14px;color:var(--muted);margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+/* Quiz */
+.quiz{background:#fff8e1;border:2px dashed var(--orange);border-radius:var(--radius);padding:16px;margin-top:18px}
+.quiz h3{margin-top:0}
+fieldset{border:0;margin:0 0 16px;padding:0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+label.opt{display:block;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+label.opt:hover{border-color:var(--orange)}
+label.opt input{margin-right:8px;accent-color:var(--orange);width:18px;height:18px;vertical-align:-3px}
+label.opt.correct{border-color:var(--good);background:#e7f5ec}
+label.opt.wrong{border-color:var(--bad);background:#fdecea}
+button{font:inherit;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:10px 18px;background:var(--yellow);color:var(--ink);cursor:pointer;min-height:44px}
+button:hover{background:var(--orange);color:#fff}
+button.secondary{background:#fff}
+button.danger{background:#fff;color:var(--bad);border-color:var(--bad)}
+button.danger:hover{background:var(--bad);color:#fff}
+.result{font-weight:800;margin:12px 0 0;min-height:1.4em}
+.result.good{color:var(--good)} .result.bad{color:var(--bad)}
+.why{font-size:15px;color:var(--muted);margin:4px 0 0}
+/* Panels */
+section.panel{background:var(--card);border:2px solid var(--ink);border-radius:var(--radius);padding:20px;margin:26px 0}
+section.panel h2{margin-top:0;font-size:clamp(22px,5vw,28px)}
+textarea{width:100%;min-height:160px;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fffdf5;resize:vertical}
+textarea:focus{border-color:var(--orange);outline:none}
+.saved{font-size:14px;color:var(--muted);min-height:1.4em;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.empty{color:var(--muted)}
+.dl-list{display:grid;gap:10px;margin-top:14px}
+@media(min-width:640px){.dl-list{grid-template-columns:1fr 1fr}}
+.dl-list button{width:100%;text-align:left;border-radius:12px;background:#fff}
+.dl-list button:hover{background:var(--yellow-soft);color:var(--ink)}
+footer{border-top:8px solid var(--yellow);background:#1a1a1a;color:#e8e8e8;margin-top:40px}
+.fwrap{max-width:880px;margin:0 auto;padding:24px 16px 32px}
+footer .big{color:var(--yellow);font-weight:800;font-size:20px;margin:0 0 6px}
+footer p{margin:6px 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="mascot" aria-hidden="true">🦡</div>
+      <div>
+        <h1>Got <span class="mta">MTA</span></h1>
+        <p class="tagline">Making Trades Autonomously — Safety Lessons, Quizzes &amp; Notes</p>
+      </div>
+    </div>
+    <p class="sub">Eight short, plain-language safety refresher lessons from Gruff Badger, each with a quick quiz. Your scores and notes are saved on <strong>this device only</strong> — no account or login is needed, and nothing you type here is sent anywhere.</p>
+    <p class="safety-line">A safe worker is a better worker. Safety ain't optional, genius.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Lessons">
+    <a href="#lesson-1">1. PPE Basics</a>
+    <a href="#lesson-2">2. Ladder Safety</a>
+    <a href="#lesson-3">3. Fall Arrest</a>
+    <a href="#lesson-4">4. Lockout/Tagout</a>
+    <a href="#lesson-5">5. Trench Awareness</a>
+    <a href="#lesson-6">6. Heat &amp; Cold Stress</a>
+    <a href="#lesson-7">7. Hearing Protection</a>
+    <a href="#lesson-8">8. Housekeeping</a>
+    <a href="#scores">My Scores</a>
+    <a href="#notes">My Notes</a>
+    <a href="#downloads">Downloads</a>
+  </nav>
+
+  <div class="notice" role="note">
+    <p><strong>Read this first:</strong> These lessons are refreshers to keep good habits front of mind. They are <strong>not certification</strong>, not a substitute for your employer's training, site rules, or the manufacturer's instructions, and they don't qualify you for work that requires formal training. When in doubt, stop and ask your supervisor.</p>
+  </div>
+
+  <!-- LESSONS + QUIZZES are rendered by the script below from one data list,
+       so the page text, the quizzes and the downloads always match. -->
+  <div id="lessons"></div>
+  <noscript><div class="notice"><p>This page needs JavaScript turned on to show the lessons and quizzes. Nothing is sent to a server — it all runs in your browser.</p></div></noscript>
+
+  <section class="panel" id="scores" aria-labelledby="scores-h">
+    <h2 id="scores-h">📊 My score history</h2>
+    <p>Every quiz you score is saved in this browser on this device (<code>localStorage</code>). Clear your browser data and it's gone — it is not stored in an account and Got MTA can't see it.</p>
+    <div id="score-table"></div>
+    <p style="margin-top:16px"><button type="button" class="danger" id="clear-scores">Clear my score history</button></p>
+  </section>
+
+  <section class="panel" id="notes" aria-labelledby="notes-h">
+    <h2 id="notes-h">📝 My notes</h2>
+    <p>Jot down what you want to remember — site rules, questions for your foreman, gear you need to replace. Notes save automatically in this browser on this device only; they are not uploaded and there is no account behind them.</p>
+    <label for="notes-box"><strong>Your notes</strong></label>
+    <textarea id="notes-box" placeholder="e.g. Ask foreman about replacement harness inspection date…"></textarea>
+    <p class="saved" id="notes-saved" aria-live="polite"></p>
+    <p><button type="button" class="secondary" id="download-notes">Download my notes (.txt)</button>
+       <button type="button" class="danger" id="clear-notes">Clear notes</button></p>
+  </section>
+
+  <section class="panel" id="downloads" aria-labelledby="downloads-h">
+    <h2 id="downloads-h">⬇️ Downloads</h2>
+    <p>Plain-text (.txt) summaries of each lesson, generated right here in your browser when you tap — handy for printing or keeping on your phone. Same refresher-not-certification rule applies to the downloads.</p>
+    <div class="dl-list" id="dl-list"></div>
+    <p style="margin-top:14px"><button type="button" id="download-all">Download all 8 lessons in one file (.txt)</button></p>
+  </section>
+</main>
+
+<footer>
+  <div class="fwrap">
+    <p class="big">🦡 Gruff Badger says: Safety ain't optional, genius.</p>
+    <p>A safe worker is a better worker. Got MTA — Making Trades Autonomously.</p>
+    <p>These refreshers don't replace employer training, site rules, or manufacturer instructions. If a job feels unsafe, stop work and speak up — that's the job, too.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ---------- Lesson data (single source for page, quizzes, downloads) ---------- */
+const LESSONS = [
+{
+  id:"ppe", title:"PPE Basics",
+  intro:"Personal protective equipment is the last line of defense — it doesn't remove the hazard, it stands between the hazard and you. It only works if it's the right gear, it fits, and you actually wear it.",
+  points:[
+    ["Match the gear to the hazard","Hard hat where things can fall or bump your head; safety glasses (with side shields) for flying debris and dust, goggles or a face shield for splash and grinding; gloves matched to the task — cut-resistant for sharp material, chemical-resistant for chemicals, and no loose gloves near rotating equipment that can grab them."],
+    ["Fit is not optional","A hard hat that slides over your eyes, glasses that gap at the sides, or a respirator that doesn't seal is decoration, not protection. Adjust straps and suspension; if it won't fit, swap it before work starts."],
+    ["Inspect before every use","Cracked hard-hat shell, frayed straps, scratched or cloudy lenses, torn gloves — damaged PPE gets replaced, not nursed along. A hard hat that's taken a solid hit gets retired even if it looks fine."],
+    ["Wear it the whole exposure","Most PPE injuries happen in the 'just for a second' moment — one cut without glasses, one lift without gloves. Gear goes on before you enter the area and comes off when you leave it."]
+  ],
+  rule:"Glasses on, every time. Gear on before the work starts — not after the first close call.",
+  quiz:[
+    {q:"Your safety glasses are scratched so badly you can barely see through them. What do you do?",
+     options:["Keep wearing them — scratched beats nothing","Take them off so you can see the work","Get a replacement pair before starting the task"], answer:2,
+     why:"Damaged PPE gets replaced. Scratched lenses tempt you to take them off mid-task, which is when debris finds your eyes."},
+    {q:"When is PPE supposed to go on?",
+     options:["After the first cut, once you know the tool","Before you enter the work area / start the exposure","Only when a supervisor is watching"], answer:1,
+     why:"PPE goes on before the exposure starts and stays on until you're clear of it."}
+  ]
+},
+{
+  id:"ladders", title:"Ladder Safety",
+  intro:"Falls from ladders are one of the most common ways tradespeople get hurt — usually from a height that didn't look like much. Slow down and set up right.",
+  points:[
+    ["Pick the right ladder","Use a ladder rated for your weight plus tools, tall enough that you never stand on the top cap or top rung. Fiberglass, not metal, anywhere near electrical work."],
+    ["Set it up solid","Firm, level footing — never on boxes, buckets or loose material. Extension ladders go at roughly a 4-to-1 angle (base out 1 foot for every 4 feet up) and extend about 3 feet above the landing. Open stepladders fully and lock the spreaders."],
+    ["Inspect before you climb","Cracked rails, bent or missing rungs, worn feet, a frayed rope — tag it out of service. Don't use a damaged ladder 'just this once.'"],
+    ["Climb like you mean it","Face the ladder, keep three points of contact, and carry tools in a belt or hoist them — hands are for climbing. Don't overreach sideways; climb down and move the ladder. Keep your belt buckle between the rails."]
+  ],
+  rule:"Three points of contact, buckle between the rails. If you have to lean, move the ladder.",
+  quiz:[
+    {q:"You need to reach something about an arm's length to the side of your ladder. Best move?",
+     options:["Lean out, keeping one hand on the rail","Climb down and move the ladder over","Stand on the top cap for extra reach"], answer:1,
+     why:"Overreaching shifts your weight outside the rails and tips ladders. Climbing down takes ten seconds."},
+    {q:"Roughly what angle should an extension ladder sit at?",
+     options:["Base out 1 foot for every 4 feet of height","As steep as possible, nearly vertical","Base out as far as it will go so it can't slip back"], answer:0,
+     why:"The 4-to-1 rule keeps the ladder stable — too steep tips backward, too shallow slides out at the feet."}
+  ]
+},
+{
+  id:"fall-arrest", title:"Fall Arrest Awareness",
+  intro:"A harness system can save your life in a fall — but only if every part of it is right before you leave the ground. This is awareness only; working at height takes proper training and a site fall-protection plan.",
+  points:[
+    ["Know the system: anchor, connector, harness","Your harness connects through a lanyard or lifeline to an anchor point strong enough to hold a fall. If you can't name your anchor, you don't have a system — ask before you climb."],
+    ["Inspect every time","Webbing for cuts, fraying and broken stitching; buckles and D-rings for cracks and distortion; snap hooks that close and lock on their own. Anything questionable comes out of service — report it, don't wear it."],
+    ["Fit it snug","Leg straps snug, chest strap at mid-chest, back D-ring between your shoulder blades. A loose harness lets you slip or take the fall load in the wrong places."],
+    ["Plan the rescue before the fall","Hanging in a harness is an emergency, not a waiting room — circulation gets cut off fast. Know how you'd be gotten down, and never work at height alone without a plan. Tie off 100% of the time you're exposed, including while moving between anchors where the plan requires it."]
+  ],
+  rule:"No anchor, no climb. Inspect it, fit it snug, and know the rescue plan before you go up.",
+  quiz:[
+    {q:"You find a cut in your harness webbing during your pre-use check. What now?",
+     options:["Wear it — one small cut won't matter","Tape over the cut and carry on","Take it out of service and report it; get a sound harness"], answer:2,
+     why:"Damaged fall gear comes out of service. Webbing strength is the whole ballgame in a fall."},
+    {q:"Why does a rescue plan matter before anyone climbs?",
+     options:["Hanging motionless in a harness can cut off circulation quickly","It makes the paperwork easier","It doesn't — you can just climb back up after a fall"], answer:0,
+     why:"Suspension trauma is real and fast. The rescue has to be planned before the fall, not improvised after."}
+  ]
+},
+{
+  id:"lockout", title:"Lockout/Tagout Awareness",
+  intro:"Machines and circuits store energy — electrical, hydraulic, pneumatic, gravity, springs. Lockout/tagout (LOTO) keeps that energy from starting up while someone's hands are in the machine. Awareness only: only trained, authorized people apply locks.",
+  points:[
+    ["Zero energy is the goal","Shutting a machine 'off' isn't enough. Energy sources get isolated, locked, tagged, stored energy released or restrained, and then verified — try the start controls to confirm nothing moves (then return them to off)."],
+    ["A lock means a person","Each authorized worker puts on their own lock and keeps their own key. Never remove someone else's lock or tag, and never start equipment that's locked or tagged — no exceptions for 'just testing.'"],
+    ["Tags are warnings, locks are barriers","A tag says 'do not operate' but can't physically stop anyone. Where a lock can be applied, a lock is what's used."],
+    ["If you're not authorized, your job is simple","Don't touch locked/tagged equipment, don't reach into guarded areas, and if you see a lock or tag you don't understand, ask. If you're asked to work on equipment and aren't sure it's locked out — stop and get a straight answer first."]
+  ],
+  rule:"A lock on it means hands off it. Never remove another worker's lock — ever.",
+  quiz:[
+    {q:"A machine is switched off but has no lock or tag, and you need to clear a jam inside it. What do you do?",
+     options:["Reach in quickly while it's off","Stop — it needs proper lockout by an authorized person first","Ask a coworker to watch the switch while you reach in"], answer:1,
+     why:"'Off' isn't locked out. Stored or re-energized power is how jam-clearing turns into amputations."},
+    {q:"You find a lock and tag on a valve and the job is behind schedule. Can you remove it?",
+     options:["Yes, if you're sure the work is done","Yes, if your supervisor says the schedule matters more","No — only the person who applied it removes it, under the site procedure"], answer:2,
+     why:"A lock represents a person. Removing someone else's lock can energize equipment with them still inside it."}
+  ]
+},
+{
+  id:"trench", title:"Trench Awareness",
+  intro:"A cubic yard of soil weighs about as much as a car. Trench walls can cave in without warning and without time to run. This is awareness only — excavation work needs a competent person and a protective system.",
+  points:[
+    ["Never enter an unprotected trench","Trenches 5 feet deep or more generally need a protective system — sloping, shoring, or a trench box — and shallower ones too if the soil or conditions say so. If there's no protection, you don't go in. Period."],
+    ["The competent person calls it","A designated competent person inspects the excavation daily and after rain or vibration, and can pull everyone out. If they say out, you're out — argue from the surface."],
+    ["Keep the edges clear","Spoil piles, equipment and materials stay back from the edge (at least 2 feet for spoil) so they can't fall in or load the wall. Watch for cracks, slumping, or water pooling — all warning signs."],
+    ["Get in and out safely","Ladders or ramps within 25 feet of where you're working in trenches 4 feet or deeper. Never jump in, never climb the shoring or the wall."]
+  ],
+  rule:"No protective system, no entry. Soil doesn't give warnings — it just falls.",
+  quiz:[
+    {q:"A trench is about 6 feet deep with straight walls and no shoring, sloping, or trench box. The foreman says hop in for two minutes. You say:",
+     options:["Sure — two minutes is nothing","No — not without a protective system and the competent person's OK","Yes, but only if someone watches the walls"], answer:1,
+     why:"Cave-ins happen in seconds with no warning. Depth plus no protection means nobody goes in."},
+    {q:"Where should excavated soil (spoil) be piled?",
+     options:["Right at the edge for easy backfill","At least 2 feet back from the edge","Inside the trench at the far end"], answer:1,
+     why:"Spoil at the edge can slide in and adds load that helps the wall fail. Keep it back."}
+  ]
+},
+{
+  id:"heat-cold", title:"Heat & Cold Stress",
+  intro:"Your body is a tool with operating limits. Heat and cold both sneak up — by the time you feel really bad, you're already behind. Watch yourself and watch your crew.",
+  points:[
+    ["Heat: water, rest, shade","Drink water regularly — don't wait until you're thirsty. Take breaks in shade, especially during the first days on a hot job while your body acclimates. Alcohol the night before makes the next day worse."],
+    ["Heat illness warning signs","Heavy sweating, weakness, nausea, headache and dizziness mean heat exhaustion — stop, shade, fluids, tell someone. Hot dry skin, confusion, or stopping sweating is heat stroke: call emergency services and cool the person fast. That's life-threatening."],
+    ["Cold: layers and dry gear","Dress in layers you can adjust, keep spare dry gloves and socks, and cover ears, face and hands in wind. Wet clothing pulls heat fast — change out of it when you can."],
+    ["Cold warning signs","Shivering that won't stop, clumsiness, slurred speech or confusion can mean hypothermia — get warm and get help. Numb, pale or waxy skin on fingers, toes, ears or nose can mean frostbite — warm gently, don't rub, and get medical advice."]
+  ],
+  rule:"Water, rest, shade in the heat. Layers and dry gear in the cold. Buddy-check your crew.",
+  quiz:[
+    {q:"A coworker on a hot day is confused, has hot dry skin, and has stopped sweating. This is:",
+     options:["Normal — push through to break","Possible heat stroke — call emergency services and cool them fast","Just thirst — hand them a soda and keep working"], answer:1,
+     why:"Confusion plus hot, dry skin is heat stroke until proven otherwise. It's an emergency."},
+    {q:"Which is a smart cold-weather habit?",
+     options:["One heavy coat you can't adjust","Layers you can add or shed, plus spare dry gloves and socks","Working faster so you don't need breaks"], answer:1,
+     why:"Layers let you manage sweat and temperature; dry spares save your hands and feet."}
+  ]
+},
+{
+  id:"hearing", title:"Hearing Protection",
+  intro:"Noise damage doesn't hurt while it's happening and it doesn't heal. If you have to shout to be heard at arm's length, it's loud enough to damage your hearing over time.",
+  points:[
+    ["Know the loud stuff","Grinders, saws, impact tools, compressors, heavy equipment — and the combination of all of them on one site. Short bursts of very loud noise count too."],
+    ["Plugs: roll, pull, hold","Roll foam plugs into a thin crease-free cylinder, pull your ear up and back, insert, and hold while they expand. A plug sitting at the opening is doing almost nothing."],
+    ["Muffs: seal matters","Earmuffs need a full seal around the ear — glasses arms, hat brims and hair break the seal and cut protection. Check cushions for cracks and flattening."],
+    ["Wear it the whole exposure","Taking protection off for 'just a minute' in loud noise throws away most of the benefit — damage adds up by total dose. Keep plugs in your pocket or on a cord so they're there when the noise starts. Ringing ears after a shift means you got too much noise that day."]
+  ],
+  rule:"If you're shouting at arm's length, protect your ears. Ringing after work means too much noise.",
+  quiz:[
+    {q:"What's the right way to use foam earplugs?",
+     options:["Push them straight in as far as they'll go","Roll them thin, pull the ear up and back, insert and hold while they expand","Cut them in half so they're more comfortable"], answer:1,
+     why:"A rolled plug that expands in the canal seals properly. A plug parked at the opening barely helps."},
+    {q:"Your ears ring after a shift. That means:",
+     options:["Your hearing is getting stronger","You were exposed to too much noise that day","Nothing — ringing is normal for tradespeople"], answer:1,
+     why:"Ringing (tinnitus) after work is a warning sign of overexposure. Protect better next shift and mention it."}
+  ]
+},
+{
+  id:"housekeeping", title:"Housekeeping, Slips, Trips & Falls",
+  intro:"More people get hurt on the flat ground than almost anywhere else — cords, offcuts, oil, ice, and clutter. Housekeeping isn't janitor work; it's how the crew stays upright.",
+  points:[
+    ["Clear as you go","Offcuts, packaging, scrap and tools get picked up as the work happens, not at the end of the week. Keep walkways, stairs and exits clear at all times."],
+    ["Mind cords and hoses","Route them overhead, along walls, or under cable covers — not across walkways. A cord across a path is a trip waiting for a name."],
+    ["Spills and surfaces","Oil, water, mud and ice get cleaned, sanded or flagged right away. Report slick spots you can't fix. Wear footwear with tread suited to the surface, and use handrails on stairs — hands free or one hand on the rail."],
+    ["Stack and store it right","Materials stacked stable and not overhanging walkways; heavy stuff low. Nothing stored where it can fall on a walkway. Good lighting in work and walking areas — report dead lights instead of working around them."]
+  ],
+  rule:"Clear as you go. If you'd trip on it, so will the next person — move it now.",
+  quiz:[
+    {q:"You spot an extension cord stretched across a busy walkway. Best move?",
+     options:["Step over it — everyone else does","Reroute it overhead/along the wall or cover it, or flag it to whoever owns it","Put a cone next to it and forget it"], answer:1,
+     why:"Removing the trip hazard beats marking it. Cones get kicked away; rerouted cords stay safe."},
+    {q:"When does housekeeping happen?",
+     options:["Friday afternoon, before the weekend","As you go, while the work happens","Only when an inspection is coming"], answer:1,
+     why:"Clutter hurts people during the shift, not after it. Clear as you go."}
+  ]
+}
+];
+
+const DISCLAIMER = "Refresher only — not certification, and not a substitute for employer training, site rules, or manufacturer instructions. When in doubt, stop and ask your supervisor.";
+const SCORES_KEY = "gotmta.lessonScores.v1";
+const NOTES_KEY  = "gotmta.notes.v1";
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Render lessons + quizzes ---------- */
+const lessonsEl = $("#lessons");
+LESSONS.forEach((lesson, i) => {
+  const sec = document.createElement("section");
+  sec.className = "lesson";
+  sec.id = "lesson-" + (i + 1);
+  sec.setAttribute("aria-labelledby", "lesson-h-" + (i + 1));
+  const points = lesson.points.map(([h, t]) =>
+    `<h3>${esc(h)}</h3><p>${esc(t)}</p>`).join("");
+  const questions = lesson.quiz.map((item, qi) => `
+    <fieldset>
+      <legend>${qi + 1}. ${esc(item.q)}</legend>
+      ${item.options.map((opt, oi) => `
+        <label class="opt"><input type="radio" name="${lesson.id}-q${qi}" value="${oi}"> ${esc(opt)}</label>`).join("")}
+      <p class="why" hidden></p>
+    </fieldset>`).join("");
+  sec.innerHTML = `
+    <p class="kicker">Lesson ${i + 1} of ${LESSONS.length}</p>
+    <h2 id="lesson-h-${i + 1}">${esc(lesson.title)}</h2>
+    <p>${esc(lesson.intro)}</p>
+    ${points}
+    <p class="rule">🦡 Gruff's rule: ${esc(lesson.rule)}</p>
+    <div class="quiz">
+      <h3>Quick check — ${esc(lesson.title)}</h3>
+      <form data-quiz="${lesson.id}" novalidate>
+        ${questions}
+        <button type="submit">Score my answers</button>
+        <p class="result" aria-live="polite"></p>
+      </form>
+    </div>
+    <p class="disclaimer">${esc(DISCLAIMER)}</p>`;
+  lessonsEl.appendChild(sec);
+});
+
+/* ---------- Quiz scoring + local score history ---------- */
+function loadScores() {
+  try { const v = JSON.parse(localStorage.getItem(SCORES_KEY)); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
+function saveScore(entry) {
+  const scores = loadScores();
+  scores.push(entry);
+  try { localStorage.setItem(SCORES_KEY, JSON.stringify(scores)); } catch {}
+  renderScores();
+}
+function renderScores() {
+  const scores = loadScores();
+  const box = $("#score-table");
+  if (!scores.length) {
+    box.innerHTML = `<p class="empty">No scores yet — take a quick check above and your result will show up here.</p>`;
+    return;
+  }
+  const rows = scores.slice().reverse().map(s => {
+    const lesson = LESSONS.find(l => l.id === s.lessonId);
+    const when = new Date(s.at).toLocaleString(undefined, {dateStyle:"medium", timeStyle:"short"});
+    return `<tr><td>${esc(lesson ? lesson.title : s.lessonId)}</td><td><strong>${s.correct} / ${s.total}</strong></td><td>${esc(when)}</td></tr>`;
+  }).join("");
+  const totalCorrect = scores.reduce((n, s) => n + s.correct, 0);
+  const totalAsked   = scores.reduce((n, s) => n + s.total, 0);
+  box.innerHTML = `
+    <p><strong>${scores.length}</strong> quiz attempt${scores.length === 1 ? "" : "s"} on this device ·
+       <strong>${totalCorrect} / ${totalAsked}</strong> questions right overall.</p>
+    <table><thead><tr><th>Lesson</th><th>Score</th><th>When</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+document.querySelectorAll("form[data-quiz]").forEach(form => {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const lesson = LESSONS.find(l => l.id === form.dataset.quiz);
+    let correct = 0, answered = 0;
+    lesson.quiz.forEach((item, qi) => {
+      const picked = form.querySelector(`input[name="${lesson.id}-q${qi}"]:checked`);
+      const fieldset = form.querySelectorAll("fieldset")[qi];
+      fieldset.querySelectorAll("label.opt").forEach((label, oi) => {
+        label.classList.remove("correct", "wrong");
+        if (picked && oi === item.answer) label.classList.add("correct");
+        if (picked && oi === Number(picked.value) && oi !== item.answer) label.classList.add("wrong");
+      });
+      const why = fieldset.querySelector(".why");
+      if (picked) {
+        answered++;
+        if (Number(picked.value) === item.answer) correct++;
+        why.textContent = (Number(picked.value) === item.answer ? "✅ Right. " : "❌ Not quite. ") + item.why;
+        why.hidden = false;
+      } else {
+        why.textContent = "Pick an answer above, then score again.";
+        why.hidden = false;
+      }
+    });
+    const result = form.querySelector(".result");
+    if (answered < lesson.quiz.length) {
+      result.textContent = `Answer all ${lesson.quiz.length} questions, then score again. Nothing saved yet.`;
+      result.className = "result bad";
+      return;
+    }
+    const perfect = correct === lesson.quiz.length;
+    result.textContent = perfect
+      ? `🦡 ${correct} / ${lesson.quiz.length} — clean sweep. A safe worker is a better worker.`
+      : `${correct} / ${lesson.quiz.length}. Read the notes under each question and try again — safety ain't optional, genius.`;
+    result.className = "result " + (perfect ? "good" : "bad");
+    saveScore({ lessonId: lesson.id, correct, total: lesson.quiz.length, at: new Date().toISOString() });
+  });
+});
+$("#clear-scores").addEventListener("click", () => {
+  if (!loadScores().length) return;
+  if (confirm("Clear all quiz scores saved on this device?")) {
+    try { localStorage.removeItem(SCORES_KEY); } catch {}
+    renderScores();
+  }
+});
+renderScores();
+
+/* ---------- Notes (device-local, autosaved) ---------- */
+const notesBox = $("#notes-box"), notesSaved = $("#notes-saved");
+try { notesBox.value = localStorage.getItem(NOTES_KEY) || ""; } catch {}
+if (notesBox.value) notesSaved.textContent = "Loaded from this device.";
+let notesTimer;
+notesBox.addEventListener("input", () => {
+  clearTimeout(notesTimer);
+  notesSaved.textContent = "Saving…";
+  notesTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(NOTES_KEY, notesBox.value);
+      notesSaved.textContent = "Saved on this device at " +
+        new Date().toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"}) + ".";
+    } catch { notesSaved.textContent = "Couldn't save — this browser may be blocking local storage."; }
+  }, 400);
+});
+$("#clear-notes").addEventListener("click", () => {
+  if (!notesBox.value) return;
+  if (confirm("Clear your notes from this device?")) {
+    notesBox.value = "";
+    try { localStorage.removeItem(NOTES_KEY); } catch {}
+    notesSaved.textContent = "Notes cleared.";
+  }
+});
+
+/* ---------- Downloads (generated client-side as .txt) ---------- */
+function lessonText(lesson, i) {
+  const lines = [
+    "GOT MTA — MAKING TRADES AUTONOMOUSLY",
+    "A safe worker is a better worker. Safety ain't optional, genius.",
+    "",
+    `LESSON ${i + 1} OF ${LESSONS.length}: ${lesson.title.toUpperCase()}`,
+    "",
+    lesson.intro,
+    ""
+  ];
+  lesson.points.forEach(([h, t]) => { lines.push(h.toUpperCase(), t, ""); });
+  lines.push("GRUFF'S RULE: " + lesson.rule, "", DISCLAIMER, "");
+  return lines.join("\n");
+}
+function downloadText(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+const dlList = $("#dl-list");
+LESSONS.forEach((lesson, i) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = `⬇️ Lesson ${i + 1}: ${lesson.title} (.txt)`;
+  btn.addEventListener("click", () =>
+    downloadText(`gotmta-lesson-${i + 1}-${lesson.id}.txt`, lessonText(lesson, i)));
+  dlList.appendChild(btn);
+});
+$("#download-all").addEventListener("click", () =>
+  downloadText("gotmta-all-8-safety-lessons.txt",
+    LESSONS.map(lessonText).join("\n" + "=".repeat(60) + "\n\n")));
+$("#download-notes").addEventListener("click", () =>
+  downloadText("gotmta-my-notes.txt",
+    "MY GOT MTA NOTES\nA safe worker is a better worker.\n\n" +
+    (notesBox.value.trim() || "(no notes yet)") + "\n"));
+</script>
+</body>
+</html>
