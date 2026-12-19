@@ -35,6 +35,18 @@ main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
 .day.today{outline:3px solid var(--orange);outline-offset:-1px}
 .day.selected{background:#fff3bf;border-color:var(--hivis)}
 .day.mine{background:#e6f4ea;border-color:var(--green)}
+.day.holiday{background:#bfe8cc;border:2px solid var(--green)}
+.day.holiday.selected{background:#8fd6a5}
+.day .hol{font-size:10px;color:#0d5a26;font-weight:800;display:block;margin-top:2px;line-height:1.15}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line)}
+.paybanner{background:var(--ink);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:16px;border-left:8px solid var(--hivis)}
+.paybanner b{color:var(--hivis);font-size:19px}
+.holbanner{background:#e6f4ea;border:2px solid var(--green);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700;color:#0d5a26}
+.tiers{display:grid;gap:10px;margin-top:10px}
+.tier{border:2px solid var(--ink);border-radius:12px;padding:12px;background:#fff8db}
+.tier .rate{font-size:26px;font-weight:900;color:var(--orange)}
+.tier b{font-size:16px}
 .day.other{opacity:.35}
 .day:disabled{cursor:default}
 .bigbtn{display:block;width:100%;padding:16px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:var(--orange);color:#fff;cursor:pointer;margin-top:12px}
@@ -73,6 +85,8 @@ footer a{color:var(--hivis)}
 
   <div class="note"><strong>Straight talk:</strong> this calendar is live, and your profile and available days save on this device right now. Shared booking across all members — where companies see every worker in one place — is being wired up next. Nothing here is faked: the counts below are real entries from this device.</div>
 
+  <div class="paybanner"><b>Same-day pay.</b> Employer posts the job, worker agrees, shift done = <b>paid that day</b>. No waiting on a payroll cycle.</div>
+
   <!-- CALENDAR -->
   <section id="panel-calendar" class="panel active">
     <div class="card">
@@ -82,7 +96,21 @@ footer a{color:var(--hivis)}
         <button onclick="moveMonth(1)" aria-label="Next month">›</button>
       </div>
       <div class="grid" id="calGrid"></div>
+      <div class="legend"><span><span class="sw" style="background:#bfe8cc;border-color:var(--green)"></span>Federal holiday — 2× double time</span><span><span class="sw" style="background:#e6f4ea"></span>You're available</span></div>
       <div id="dayDetail"></div>
+    </div>
+
+
+    <div class="card">
+      <h2>Employer notice: holiday double time</h2>
+      <p><strong>Every federal holiday, temp workers hired through this calendar are paid double time (2×) — regardless.</strong> Federal holidays are highlighted green on the calendar with a 2× mark. Christmas Eve (Dec 24) is highlighted too.</p>
+      <h3>Pay tiers — employers choose one</h3>
+      <div class="tiers">
+        <div class="tier"><span class="rate">$15/hr</span> <b>General labor</b><br>Hand tools / small equipment only.</div>
+        <div class="tier"><span class="rate">$20/hr</span> <b>Small equipment</b><br>Forklifts and small equipment — worker must show they're approved / trained to run it.</div>
+        <div class="tier"><span class="rate">$26/hr</span> <b>Heavy equipment operator</b><br>Operator-level heavy equipment work.</div>
+      </div>
+      <p class="muted" style="margin-top:10px">Holiday work pays double the tier rate: $30 / $40 / $52 per hour.</p>
     </div>
 
     <div class="card">
@@ -115,6 +143,9 @@ footer a{color:var(--hivis)}
     <div class="card">
       <h2>Companies: post day work</h2>
       <p>Need hands for a day, a week, a hitch? Post it here and book tradespeople direct — no staffing-agency markup, and workers never pay an application fee.</p>
+      <p style="margin-top:8px"><strong>Pay tiers you choose from:</strong> $15/hr general labor (hand tools/small equipment only) • $20/hr small equipment such as forklifts (worker must show approved/trained) • $26/hr heavy equipment operator.</p>
+      <p style="margin-top:8px"><strong>Same-day pay:</strong> you post, the worker agrees, the shift gets done — they're paid that day.</p>
+      <p style="margin-top:8px"><strong>Holiday rule:</strong> every federal holiday, temp workers are paid <strong>double time (2×)</strong> — regardless. Holidays are highlighted green on the calendar.</p>
       <a class="apply" href="mailto:gotmyresumeready@gmail.com?subject=Post%20day%20work%20on%20Got%20MTA">Post a job</a>
       <p class="muted" style="margin-top:8px">Tell us the trade, the days, the place, and the pay. We'll put it on the board.</p>
     </div>
@@ -155,6 +186,38 @@ function showTab(t){
   if(t==='workers')renderWorkers();
 }
 function moveMonth(n){view.setMonth(view.getMonth()+n);renderCal();}
+
+var _holCache={};
+function nthWeekday(y,m,wd,n){var d=new Date(y,m,1);var off=(wd-d.getDay()+7)%7;return new Date(y,m,1+off+(n-1)*7);}
+function lastWeekday(y,m,wd){var d=new Date(y,m+1,0);var off=(d.getDay()-wd+7)%7;return new Date(y,m,d.getDate()-off);}
+function holidaysForYear(y){
+  if(_holCache[y])return _holCache[y];
+  var map={};
+  function add(d,name){var k=keyOf(d);if(!map[k])map[k]=name;else if(map[k].indexOf(name)<0)map[k]+=' / '+name;}
+  function fixed(m,day,name){
+    var d=new Date(y,m,day);add(d,name);
+    var dow=d.getDay();
+    if(dow===6)add(new Date(y,m,day-1),name+' (observed)');
+    else if(dow===0)add(new Date(y,m,day+1),name+' (observed)');
+  }
+  fixed(0,1,"New Year's Day");
+  add(nthWeekday(y,0,1,3),'MLK Day');
+  add(nthWeekday(y,1,1,3),"Presidents' Day");
+  add(lastWeekday(y,4,1),'Memorial Day');
+  fixed(5,19,'Juneteenth');
+  fixed(6,4,'Independence Day');
+  add(nthWeekday(y,8,1,1),'Labor Day');
+  add(nthWeekday(y,9,1,2),'Columbus Day');
+  fixed(10,11,'Veterans Day');
+  add(nthWeekday(y,10,4,4),'Thanksgiving');
+  add(new Date(y,11,24),'Christmas Eve');
+  fixed(11,25,'Christmas Day');
+  _holCache[y]=map;return map;
+}
+function holidayName(k){
+  var y=+k.split('-')[0];
+  return holidaysForYear(y-1)[k]||holidaysForYear(y)[k]||holidaysForYear(y+1)[k]||null;
+}
 function renderCal(){
   var y=view.getFullYear(),m=view.getMonth();
   document.getElementById('monthLabel').textContent=view.toLocaleString('en-US',{month:'long',year:'numeric'});
@@ -163,9 +226,9 @@ function renderCal(){
   ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d){html+='<div class="dow">'+d+'</div>';});
   for(var i=0;i<start;i++)html+='<div></div>';
   for(var d=1;d<=dim;d++){
-    var dt=new Date(y,m,d), k=keyOf(dt), isMine=mine.indexOf(k)>-1;
-    var cls='day'+(k===today?' today':'')+(k===selected?' selected':'')+(isMine?' mine':'');
-    html+='<button class="'+cls+'" onclick="pickDay(\''+k+'\')"><span class="n">'+d+'</span>'+(isMine?'<span class="c">✓ available</span>':'')+'</button>';
+    var dt=new Date(y,m,d), k=keyOf(dt), isMine=mine.indexOf(k)>-1, hol=holidayName(k);
+    var cls='day'+(k===today?' today':'')+(k===selected?' selected':'')+(isMine?' mine':'')+(hol?' holiday':'');
+    html+='<button class="'+cls+'" onclick="pickDay(\''+k+'\')"'+(hol?' title="'+hol+' — double time (2x)"':'')+'><span class="n">'+d+'</span>'+(hol?'<span class="hol">2× '+hol+'</span>':'')+(isMine?'<span class="c">✓ available</span>':'')+'</button>';
   }
   document.getElementById('calGrid').innerHTML=html;
   renderDetail();
@@ -175,7 +238,9 @@ function fmtDay(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLoc
 function renderDetail(){
   var mine=days(), isMine=mine.indexOf(selected)>-1, p=profile();
   var avail=isMine?1:0, reg=p?1:0;
+  var hol=holidayName(selected);
   var html='<h3>'+fmtDay(selected)+'</h3>'
+    +(hol?'<div class="holbanner">'+hol+' — temp workers paid double time (2×) this day, regardless.</div>':'')
     +'<div class="counts"><div><b>'+avail+'</b>worker'+(avail===1?'':'s')+' available</div>'
     +'<div><b>'+reg+'</b>registered on this device</div></div>';
   if(!p){
