@@ -283,8 +283,9 @@ function saveProfile(){
   var msg=document.getElementById('profileMsg');
   if(!p.name||!p.trade){msg.textContent='Name and trade are the minimum — fill those in and save again.';return;}
   store(LS_PROFILE,p);
-  msg.textContent='Saved, '+p.name+'. Now tap a day above and mark yourself available.';
+  msg.textContent='Saved, '+p.name+' — taking you back to the dashboard…';
   renderCal();
+  setTimeout(function(){window.location.href='/';},1500);
 }
 function val(id){return document.getElementById(id).value.trim();}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -305,6 +306,7 @@ function renderWorkers(){
   var p=profile();
   if(p){document.getElementById('f-name').value=p.name||'';document.getElementById('f-trade').value=p.trade||'';
     document.getElementById('f-location').value=p.location||'';document.getElementById('f-contact').value=p.contact||'';}
+  try{var qt=new URLSearchParams(window.location.search).get('trade');if(qt)document.getElementById('f-trade').value=qt;}catch(e){}
   renderCal();
 })();
 </script>
