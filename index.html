@@ -495,17 +495,17 @@ footer a{color:var(--yellow);font-weight:700}
       </p>
       <p style="margin-top:20px">
         <a class="btn btn-primary" href="https://buy.stripe.com/28EeVd3KdaXN8F3apO9fW0a" target="_blank" rel="noopener">Buy website setup — $149</a>
-        <a class="btn btn-ghost" href="mailto:Gotmyresumeready@gmail.com?subject=Website%20setup%20request">Request website setup</a>
+        <a class="btn btn-ghost" href="#resume">Start the tradesman template with Gruff</a>
       </p>
-      <p class="fineprint">After checkout, the confirmation page tells you how to send your trade, work history, and photos — that's everything we need to start. Questions first? Use Request website setup and ask away.</p>
+      <p class="fineprint">Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Start with the template below. Submitting it starts the walkthrough; it does not publish a page.</p>
     </div>
   </section>
 
   <!-- RESUME TOOL -->
   <section class="section" id="resume">
     <div class="section-head">
-      <div><div class="kicker">Resume Builder</div><h2>Start Your Trades Resume</h2></div>
-      <p>Fill this in and get a clean, plain-text resume you can copy or download right now — then email it to us and we'll help you sharpen it.</p>
+      <div><div class="kicker">Tradesman Template &amp; Resume Builder</div><h2>Start Your Tradesman Page with Gruff</h2></div>
+      <p>Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Fill in your details to start the conversation; your page will not be published by submitting this template.</p>
     </div>
     <div class="resume-wrap">
       <form id="resumeForm" class="panel" style="padding:22px" autocomplete="off">
@@ -516,7 +516,7 @@ footer a{color:var(--yellow);font-weight:700}
         <div class="field"><label for="r-exp">Experience — one job per line (Job title — Company — Years)</label><textarea id="r-exp" placeholder="Laborer — ABC Construction — 2022–2025&#10;Operator — XYZ Mining — 2020–2022"></textarea></div>
         <div class="field"><label for="r-skills">Skills &amp; equipment</label><textarea id="r-skills" placeholder="e.g. Loader, skid steer, bolter, ground support, rigging, CDL B"></textarea></div>
         <div class="field"><label for="r-certs">Certifications — say plainly if MSHA is current or not</label><input id="r-certs" type="text" placeholder="e.g. MSHA 40-hour (current), OSHA 10, First Aid"></div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Generate My Resume Draft</button>
+        <button class="btn btn-primary" type="submit" style="width:100%">Start My Walkthrough with Gruff</button><p class="fineprint">Your answers will open in a new Gruff walkthrough tab. This tab returns to the dashboard. No applicant details are emailed automatically.</p>
       </form>
       <div>
         <div class="resume-out" id="resumeOut" aria-live="polite">Your resume draft will appear here.
@@ -527,9 +527,9 @@ make the first five seconds count.</div>
         <div class="resume-actions">
           <button class="btn btn-dark" type="button" id="copyResume">Copy Resume</button>
           <button class="btn btn-yellow" type="button" id="dlResume">Download .txt</button>
-          <a class="btn btn-ghost" id="mailResume" href="mailto:Gotmyresumeready@gmail.com?subject=My%20Resume%20%E2%80%94%20Got%20MTA">Email It to Got MTA</a>
+          <a class="btn btn-ghost" id="mailResume" href="mailto:Gotmyresumeready@gmail.com?subject=My%20Resume%20%E2%80%94%20Got%20MTA">Email a Copy (Optional)</a>
         </div>
-        <p class="fineprint" id="copyMsg" role="status"></p>
+        <p class="fineprint" id="copyMsg" role="status"></p><button class="btn btn-primary" type="button" id="retryGruff" hidden>Open Gruff Walkthrough</button>
       </div>
     </div>
   </section>
@@ -816,6 +816,32 @@ make the first five seconds count.</div>
   var msg = document.getElementById('copyMsg');
   var lastResume = '';
   function val(id){ return document.getElementById(id).value.trim(); }
+  var gruffKey = 'gotmta.gruff.walkthrough.v1', gruffData = null;
+  var retryGruff = document.getElementById('retryGruff');
+  function openGruff(){
+    if(!gruffData) return;
+    var transferred = false;
+    try { sessionStorage.setItem(gruffKey, JSON.stringify(gruffData)); transferred = true; } catch(err) {}
+    var tab = window.open('/gruff-walkthrough/', '_blank');
+    if(!tab){
+      retryGruff.hidden = false;
+      msg.textContent = 'Your browser blocked the walkthrough tab. Your answers are still here. Tap Open Gruff Walkthrough to try again.';
+      return;
+    }
+    retryGruff.hidden = true;
+    if(!transferred){
+      out.textContent = gruffData.summary;
+      msg.textContent = 'Gruff opened. Your browser blocked automatic transfer; copy the full summary above and paste it into the walkthrough. Return to the dashboard when ready.';
+      return;
+    }
+    msg.textContent = "Walkthrough starting — your answers are ready in Gruff's new tab. Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Returning this tab to the dashboard…";
+    setTimeout(function(){
+      try { sessionStorage.removeItem(gruffKey); } catch(err) {}
+      window.location.assign('/');
+      window.scrollTo(0,0);
+    }, 4500);
+  }
+  retryGruff.addEventListener('click', openGruff);
   document.getElementById('resumeForm').addEventListener('submit', function(e){
     e.preventDefault();
     var name = val('r-name') || 'YOUR NAME';
@@ -835,7 +861,9 @@ make the first five seconds count.</div>
     lastResume = lines.join('\n');
     out.textContent = lastResume;
     document.getElementById('mailResume').href = 'mailto:Gotmyresumeready@gmail.com?subject=' + encodeURIComponent('My Resume — ' + name) + '&body=' + encodeURIComponent(lastResume);
-    msg.textContent = 'Draft ready — copy it, download it, or email it straight to us.';
+    gruffData = {name:val('r-name'),trade:trade,contact:contact,location:loc,experience:exp,skills:skills,certifications:certs,
+      summary:['Full name: '+val('r-name'),'Trade: '+trade,'Phone & email: '+contact,'City & state: '+loc,'Experience:\n'+exp,'Skills & equipment:\n'+skills,'Certifications: '+certs].join('\n')};
+    openGruff();
   });
   document.getElementById('copyResume').addEventListener('click', function(){
     var text = lastResume || out.textContent;
