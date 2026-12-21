@@ -493,19 +493,20 @@ footer a{color:var(--yellow);font-weight:700}
         <a class="btn btn-dark" href="/example-welder">Welder looking for work →</a>
         <a class="btn btn-dark" href="/example-mechanic">Mobile mechanic looking for customers →</a>
       </p>
-      <p style="margin-top:20px">
+      <p><a href="#tradesman-page">Want to start free? Build your tradesman page preview →</a></p>
+        <p style="margin-top:20px">
         <a class="btn btn-primary" href="https://buy.stripe.com/28EeVd3KdaXN8F3apO9fW0a" target="_blank" rel="noopener">Buy website setup — $149</a>
-        <a class="btn btn-ghost" href="#resume">Start the tradesman template with Gruff</a>
+        <a class="btn btn-ghost" href="mailto:Gotmyresumeready@gmail.com?subject=Website%20setup%20request">Request website setup</a>
       </p>
-      <p class="fineprint">Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Start with the template below. Submitting it starts the walkthrough; it does not publish a page.</p>
+      <p class="fineprint">After checkout, the confirmation page tells you how to send your trade, work history, and photos — that's everything we need to start. Questions first? Use Request website setup and ask away.</p>
     </div>
   </section>
 
   <!-- RESUME TOOL -->
   <section class="section" id="resume">
     <div class="section-head">
-      <div><div class="kicker">Tradesman Template &amp; Resume Builder</div><h2>Start Your Tradesman Page with Gruff</h2></div>
-      <p>Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Fill in your details to start the conversation; your page will not be published by submitting this template.</p>
+      <div><div class="kicker">Resume Builder</div><h2>Start Your Trades Resume</h2></div>
+      <p>Fill this in and get a clean, plain-text resume you can copy or download right now — then email it to us and we'll help you sharpen it.</p>
     </div>
     <div class="resume-wrap">
       <form id="resumeForm" class="panel" style="padding:22px" autocomplete="off">
@@ -516,7 +517,7 @@ footer a{color:var(--yellow);font-weight:700}
         <div class="field"><label for="r-exp">Experience — one job per line (Job title — Company — Years)</label><textarea id="r-exp" placeholder="Laborer — ABC Construction — 2022–2025&#10;Operator — XYZ Mining — 2020–2022"></textarea></div>
         <div class="field"><label for="r-skills">Skills &amp; equipment</label><textarea id="r-skills" placeholder="e.g. Loader, skid steer, bolter, ground support, rigging, CDL B"></textarea></div>
         <div class="field"><label for="r-certs">Certifications — say plainly if MSHA is current or not</label><input id="r-certs" type="text" placeholder="e.g. MSHA 40-hour (current), OSHA 10, First Aid"></div>
-        <button class="btn btn-primary" type="submit" style="width:100%">Start My Walkthrough with Gruff</button><p class="fineprint">Your answers will open in a new Gruff walkthrough tab. This tab returns to the dashboard. No applicant details are emailed automatically.</p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Generate My Resume Draft</button>
       </form>
       <div>
         <div class="resume-out" id="resumeOut" aria-live="polite">Your resume draft will appear here.
@@ -527,9 +528,44 @@ make the first five seconds count.</div>
         <div class="resume-actions">
           <button class="btn btn-dark" type="button" id="copyResume">Copy Resume</button>
           <button class="btn btn-yellow" type="button" id="dlResume">Download .txt</button>
-          <a class="btn btn-ghost" id="mailResume" href="mailto:Gotmyresumeready@gmail.com?subject=My%20Resume%20%E2%80%94%20Got%20MTA">Email a Copy (Optional)</a>
+          <a class="btn btn-ghost" id="mailResume" href="mailto:Gotmyresumeready@gmail.com?subject=My%20Resume%20%E2%80%94%20Got%20MTA">Email It to Got MTA</a>
         </div>
-        <p class="fineprint" id="copyMsg" role="status"></p><button class="btn btn-primary" type="button" id="retryGruff" hidden>Open Gruff Walkthrough</button>
+        <p class="fineprint" id="copyMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADESMAN PAGE BUILDER -->
+  <section class="section" id="tradesman-page">
+    <div class="section-head">
+      <div><div class="kicker">Tradesman Page</div><h2>Build Your Tradesman Page</h2></div>
+      <p>Fill in the template and this builds your tradesman page right here — a full page you can preview, copy, and keep. When you're ready, send it straight to Gruff and he'll walk you through the rest: building your tradesman page, setting up your own Stripe account so companies pay you direct, your 1099 status, and the workers' comp waiver.</p>
+    </div>
+    <div class="resume-wrap">
+      <form id="tpForm" class="panel" style="padding:22px" autocomplete="off">
+        <div class="field"><label for="tp-name">Full name</label><input id="tp-name" type="text" placeholder="e.g. Jordan Lee"></div>
+        <div class="field"><label for="tp-trade">Your trade</label><input id="tp-trade" type="text" placeholder="e.g. Welder"></div>
+        <div class="field"><label for="tp-loc">City &amp; state</label><input id="tp-loc" type="text" placeholder="e.g. Elko, NV"></div>
+        <div class="field"><label for="tp-contact">Phone &amp; email (how companies reach you)</label><input id="tp-contact" type="text" placeholder="e.g. 555-010-2233 · you@email.com"></div>
+        <div class="field"><label for="tp-about">About you — two or three sentences</label><textarea id="tp-about" placeholder="e.g. Journeyman welder, 9 years in mining and plant work. I show up on time, I work safe, and I finish what I start."></textarea></div>
+        <div class="field"><label for="tp-exp">Experience — one job per line (Job title — Company — Years)</label><textarea id="tp-exp" placeholder="Welder — ABC Mining — 2021–2026&#10;Shop Welder — XYZ Fab — 2018–2021"></textarea></div>
+        <div class="field"><label for="tp-skills">Skills &amp; equipment</label><textarea id="tp-skills" placeholder="e.g. MIG, TIG, stick, blueprint reading, CDL B"></textarea></div>
+        <div class="field"><label for="tp-certs">Certifications — say plainly if MSHA is current or not</label><input id="tp-certs" type="text" placeholder="e.g. MSHA 40-hour (current), OSHA 10, First Aid"></div>
+        <button class="btn btn-primary" type="submit" style="width:100%">Build My Tradesman Page</button>
+        <p class="fineprint">Straight talk: this builds your page as a preview you can copy, save, and send — it does not publish a page on gotmta.com by itself. Publishing member pages on the site takes the member system that's still being built. Sending your page to Gruff is how it gets finished and put to work.</p>
+      </form>
+      <div>
+        <div id="tpPreviewWrap" hidden>
+          <iframe id="tpPreview" title="Preview of your tradesman page" style="width:100%;height:520px;border:2px solid #16191C;background:#fff"></iframe>
+        </div>
+        <div class="resume-out" id="tpOut" aria-live="polite">Your tradesman page will appear here. Fill in the template, hit Build My Tradesman Page, and you'll get the full page — then copy it, download it, email it to us, or send it straight to Gruff.</div>
+        <div class="resume-actions">
+          <button class="btn btn-primary" type="button" id="tpGruff">Send It to Gruff — Start My Walkthrough</button>
+          <button class="btn btn-dark" type="button" id="tpCopy">Copy My Full Page</button>
+          <button class="btn btn-yellow" type="button" id="tpDl">Download Page (.html)</button>
+          <a class="btn btn-ghost" id="tpMail" href="mailto:Gotmyresumeready@gmail.com?subject=My%20Tradesman%20Page">Email Your Page to Got MTA</a>
+        </div>
+        <p class="fineprint" id="tpMsg" role="status"></p>
       </div>
     </div>
   </section>
@@ -816,32 +852,6 @@ make the first five seconds count.</div>
   var msg = document.getElementById('copyMsg');
   var lastResume = '';
   function val(id){ return document.getElementById(id).value.trim(); }
-  var gruffKey = 'gotmta.gruff.walkthrough.v1', gruffData = null;
-  var retryGruff = document.getElementById('retryGruff');
-  function openGruff(){
-    if(!gruffData) return;
-    var transferred = false;
-    try { sessionStorage.setItem(gruffKey, JSON.stringify(gruffData)); transferred = true; } catch(err) {}
-    var tab = window.open('/gruff-walkthrough/', '_blank');
-    if(!tab){
-      retryGruff.hidden = false;
-      msg.textContent = 'Your browser blocked the walkthrough tab. Your answers are still here. Tap Open Gruff Walkthrough to try again.';
-      return;
-    }
-    retryGruff.hidden = true;
-    if(!transferred){
-      out.textContent = gruffData.summary;
-      msg.textContent = 'Gruff opened. Your browser blocked automatic transfer; copy the full summary above and paste it into the walkthrough. Return to the dashboard when ready.';
-      return;
-    }
-    msg.textContent = "Walkthrough starting — your answers are ready in Gruff's new tab. Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099, and the workers' comp waiver. Returning this tab to the dashboard…";
-    setTimeout(function(){
-      try { sessionStorage.removeItem(gruffKey); } catch(err) {}
-      window.location.assign('/');
-      window.scrollTo(0,0);
-    }, 4500);
-  }
-  retryGruff.addEventListener('click', openGruff);
   document.getElementById('resumeForm').addEventListener('submit', function(e){
     e.preventDefault();
     var name = val('r-name') || 'YOUR NAME';
@@ -861,9 +871,7 @@ make the first five seconds count.</div>
     lastResume = lines.join('\n');
     out.textContent = lastResume;
     document.getElementById('mailResume').href = 'mailto:Gotmyresumeready@gmail.com?subject=' + encodeURIComponent('My Resume — ' + name) + '&body=' + encodeURIComponent(lastResume);
-    gruffData = {name:val('r-name'),trade:trade,contact:contact,location:loc,experience:exp,skills:skills,certifications:certs,
-      summary:['Full name: '+val('r-name'),'Trade: '+trade,'Phone & email: '+contact,'City & state: '+loc,'Experience:\n'+exp,'Skills & equipment:\n'+skills,'Certifications: '+certs].join('\n')};
-    openGruff();
+    msg.textContent = 'Draft ready — copy it, download it, or email it straight to us.';
   });
   document.getElementById('copyResume').addEventListener('click', function(){
     var text = lastResume || out.textContent;
@@ -881,6 +889,103 @@ make the first five seconds count.</div>
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
     msg.textContent = 'Downloaded as my-trades-resume.txt — taking you back to the dashboard…';
     setTimeout(function(){ window.location.href = '/'; }, 1500);
+  });
+})();
+</script>
+<script>
+(function(){
+  // ---- Tradesman Page Builder ----
+  var ASK_GRUFF_URL = 'https://muse.ai/s/ask-the-live-gruff-qxo6xibxzrdmxis/32dz-_ObCyPx-LwrRljJH0c2FG460qbvFigT7VCd6ps';
+  var tpHTML = '', tpText = '', tpSummary = '';
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function lines(t){ return t.split('\n').map(function(l){ return l.trim(); }).filter(Boolean); }
+  function collect(){
+    return { name: val('tp-name'), trade: val('tp-trade'), loc: val('tp-loc'), contact: val('tp-contact'),
+             about: val('tp-about'), exp: val('tp-exp'), skills: val('tp-skills'), certs: val('tp-certs') };
+  }
+  function buildText(d){
+    var L = [];
+    L.push((d.name || 'YOUR NAME').toUpperCase());
+    if(d.trade) L.push(d.trade);
+    var cl = [d.loc, d.contact].filter(Boolean).join('  ·  ');
+    if(cl) L.push(cl);
+    L.push('----------------------------------------');
+    if(d.about){ L.push('ABOUT'); L.push(d.about); L.push(''); }
+    if(d.exp){ L.push('EXPERIENCE'); lines(d.exp).forEach(function(l){ L.push('• ' + l); }); L.push(''); }
+    if(d.skills){ L.push('SKILLS & EQUIPMENT'); L.push(d.skills); L.push(''); }
+    if(d.certs){ L.push('CERTIFICATIONS'); L.push(d.certs); L.push(''); }
+    L.push('A safe worker is a better worker.');
+    L.push('Built with Got MTA — gotmta.com');
+    return L.join('\n');
+  }
+  function buildHTML(d){
+    var exp = lines(d.exp).map(function(l){ return '<li>' + esc(l) + '</li>'; }).join('');
+    return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(d.name || 'Tradesman') + ' — ' + esc(d.trade || 'Trades') + ' | Got MTA</title>\n'
+      + '<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:#FFFDF5;color:#1B1F23;line-height:1.55}header{background:#1B1F23;color:#fff;padding:34px 20px 26px;border-bottom:6px solid #FFD60A}.wrap,main{max-width:760px;margin:0 auto}h1{margin:0 0 4px;font-size:32px}.trade{color:#FFD60A;font-weight:800;font-size:19px;margin:0}.loc{color:#E8E2D0;margin:6px 0 0}main{padding:22px 20px 40px}h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#B94A02;margin:26px 0 8px}ul{padding-left:20px;margin:6px 0}.cta{background:#16191C;color:#fff;border-radius:12px;padding:18px;margin-top:28px}.cta a{color:#FFD60A;font-weight:700}footer{color:#5A5548;font-size:13px;margin-top:30px}</style>\n</head>\n<body>\n'
+      + '<header><div class="wrap"><h1>' + esc(d.name || 'Your Name') + '</h1><p class="trade">' + esc(d.trade || '') + '</p>' + (d.loc ? '<p class="loc">' + esc(d.loc) + '</p>' : '') + '</div></header>\n<main>'
+      + (d.about ? '<h2>About</h2><p>' + esc(d.about) + '</p>' : '')
+      + (exp ? '<h2>Experience</h2><ul>' + exp + '</ul>' : '')
+      + (d.skills ? '<h2>Skills &amp; Equipment</h2><p>' + esc(d.skills) + '</p>' : '')
+      + (d.certs ? '<h2>Certifications</h2><p>' + esc(d.certs) + '</p>' : '')
+      + '<div class="cta"><strong>Hire me:</strong> ' + (d.contact ? esc(d.contact) : 'Reach me through Got MTA — gotmta.com') + '</div>'
+      + '<footer>A safe worker is a better worker. Built with Got MTA — gotmta.com</footer>\n</main>\n</body>\n</html>';
+  }
+  function buildSummary(d){
+    var L = ['NEW TRADESMAN PAGE — sent from gotmta.com', ''];
+    L.push('Name: ' + (d.name || ''));
+    L.push('Trade: ' + (d.trade || ''));
+    L.push('Location: ' + (d.loc || ''));
+    L.push('Contact: ' + (d.contact || ''));
+    if(d.about) L.push('About: ' + d.about);
+    if(d.exp) L.push('Experience: ' + lines(d.exp).join('; '));
+    if(d.skills) L.push('Skills & equipment: ' + d.skills);
+    if(d.certs) L.push('Certifications: ' + d.certs);
+    L.push('');
+    L.push('Gruff — please walk me through the rest: building my tradesman page, setting up my own Stripe account so companies pay me direct, my 1099 status, and the workers comp waiver.');
+    return L.join('\n');
+  }
+  function msg(t){ document.getElementById('tpMsg').textContent = t; }
+  function needBuild(){ msg('Build your page first — fill in the template and hit Build My Tradesman Page.'); }
+  function goDash(t){ msg(t); setTimeout(function(){ window.location.href = '/'; }, 1500); }
+  document.getElementById('tpForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = collect();
+    if(!d.name || !d.trade){ msg('Name and trade are the minimum — fill those in and build again.'); return; }
+    tpText = buildText(d); tpHTML = buildHTML(d); tpSummary = buildSummary(d);
+    document.getElementById('tpPreviewWrap').hidden = false;
+    document.getElementById('tpPreview').srcdoc = tpHTML;
+    document.getElementById('tpOut').textContent = tpText;
+    document.getElementById('tpMail').href = 'mailto:Gotmyresumeready@gmail.com?subject=' + encodeURIComponent('My Tradesman Page — ' + d.name) + '&body=' + encodeURIComponent(tpText + '\n\nSent from the Tradesman Page Builder at gotmta.com');
+    msg('Your page is built — the preview is above. Copy it, download it, email it to us, or send it straight to Gruff to start your walkthrough.');
+  });
+  document.getElementById('tpCopy').addEventListener('click', function(){
+    if(!tpHTML){ needBuild(); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tpHTML).then(function(){ goDash('Your full page is copied — the complete page file, ready to paste or save. Taking you back to the dashboard…'); }, function(){ msg('Copy blocked by the browser — use Download Page (.html) instead.'); });
+    } else { msg('Copy is not available in this browser — use Download Page (.html) instead.'); }
+  });
+  document.getElementById('tpDl').addEventListener('click', function(){
+    if(!tpHTML){ needBuild(); return; }
+    var blob = new Blob([tpHTML], {type: 'text/html'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'my-tradesman-page.html';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    goDash('Downloaded as my-tradesman-page.html — taking you back to the dashboard…');
+  });
+  document.getElementById('tpGruff').addEventListener('click', function(){
+    if(!tpSummary){ needBuild(); return; }
+    var win = window.open(ASK_GRUFF_URL, '_blank', 'noopener');
+    if(!win){ msg('Your browser blocked the chat tab — tap the "Ask the Live Gruff" button near the top of this page instead, and paste your page details in. Your details are in the page text above.'); return; }
+    function after(){
+      msg('Gruff\'s chat is open in a new tab and your page details are copied — paste them into the chat and Gruff will walk you through the rest: your tradesman page, your own Stripe account, your 1099 status, and the workers\' comp waiver. Taking you back to the dashboard…');
+      setTimeout(function(){ window.location.href = '/'; }, 2500);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(tpSummary).then(after, after);
+    } else { after(); }
   });
 })();
 </script>
