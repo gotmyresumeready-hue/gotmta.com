@@ -167,7 +167,7 @@ blockquote.close-line cite{display:block;margin-top:10px;font-style:normal;font-
 @media(max-width:900px){.trade-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.trade-grid{grid-template-columns:repeat(2,1fr)}}
 .trade{background:var(--card);border:1.5px solid var(--line);padding:13px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:9px;min-height:52px}
-.trade::before{content:"";width:8px;height:8px;background:var(--orange);flex:none}
+.trade::before{content:"";width:8px;height:8px;border-radius:50%;background:#27934b;flex:none}.trade-arrow{font-size:22px;margin-left:auto;line-height:1;color:var(--muted)}.trade[hidden]{display:none!important}
 .trade small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
 a.trade{text-decoration:none;color:inherit;cursor:pointer}
 a.trade:hover{border-color:#16191C;background:var(--yellow)}
@@ -578,13 +578,123 @@ make the first five seconds count.</div>
       <p>Every trade gets the same respect — a first glance for newcomers and a real refresher for veterans. Search below to find yours, then tap it to open the Day Work Calendar with your trade filled in.</p>
     </div>
     <div class="trade-tools">
-      <strong>109</strong><span style="font-weight:800">occupations — mining is where it started,<br>not where it stops.</span>
+      <strong id="tradeCount" aria-live="polite">109</strong><span style="font-weight:800">occupations — mining is where it started,<br>not where it stops.</span>
       <label for="tradeSearch">Find your trade</label>
       <input id="tradeSearch" type="search" placeholder="Try: welder, HVAC, miner, driver…" aria-label="Search trades">
     </div>
-    <div class="trade-grid" id="tradeGrid"></div>
+    <div class="trade-grid" id="tradeGrid">
+      <a class="trade" href="/day-work-calendar/?trade=Carpenter#trade-profile" aria-label="Open Day Work Calendar for Carpenter"><span>Carpenter<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Electrician#trade-profile" aria-label="Open Day Work Calendar for Electrician"><span>Electrician<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Welder#trade-profile" aria-label="Open Day Work Calendar for Welder"><span>Welder<small>Welding · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Plumber#trade-profile" aria-label="Open Day Work Calendar for Plumber"><span>Plumber<small>Plumbing · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Roofer#trade-profile" aria-label="Open Day Work Calendar for Roofer"><span>Roofer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=HVAC%20Technician#trade-profile" aria-label="Open Day Work Calendar for HVAC Technician"><span>HVAC Technician<small>HVAC · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Crane%20Operator#trade-profile" aria-label="Open Day Work Calendar for Crane Operator"><span>Crane Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Forklift%20Operator#trade-profile" aria-label="Open Day Work Calendar for Forklift Operator"><span>Forklift Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Diesel%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Diesel Mechanic"><span>Diesel Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Excavator%20Operator#trade-profile" aria-label="Open Day Work Calendar for Excavator Operator"><span>Excavator Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Concrete%20Finisher#trade-profile" aria-label="Open Day Work Calendar for Concrete Finisher"><span>Concrete Finisher<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Boilermaker#trade-profile" aria-label="Open Day Work Calendar for Boilermaker"><span>Boilermaker<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Underground%20Miner#trade-profile" aria-label="Open Day Work Calendar for Underground Miner"><span>Underground Miner<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Truck%20Driver#trade-profile" aria-label="Open Day Work Calendar for Truck Driver"><span>Truck Driver<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Ironworker#trade-profile" aria-label="Open Day Work Calendar for Ironworker"><span>Ironworker<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pipefitter#trade-profile" aria-label="Open Day Work Calendar for Pipefitter"><span>Pipefitter<small>Plumbing · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Millwright#trade-profile" aria-label="Open Day Work Calendar for Millwright"><span>Millwright<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Heavy%20Equipment%20Operator#trade-profile" aria-label="Open Day Work Calendar for Heavy Equipment Operator"><span>Heavy Equipment Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Bulldozer%20Operator#trade-profile" aria-label="Open Day Work Calendar for Bulldozer Operator"><span>Bulldozer Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Grader%20Operator#trade-profile" aria-label="Open Day Work Calendar for Grader Operator"><span>Grader Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Loader%20Operator#trade-profile" aria-label="Open Day Work Calendar for Loader Operator"><span>Loader Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Driller#trade-profile" aria-label="Open Day Work Calendar for Driller"><span>Driller<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Bolter%20Operator#trade-profile" aria-label="Open Day Work Calendar for Bolter Operator"><span>Bolter Operator<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Surface%20Miner#trade-profile" aria-label="Open Day Work Calendar for Surface Miner"><span>Surface Miner<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Mine%20Laborer#trade-profile" aria-label="Open Day Work Calendar for Mine Laborer"><span>Mine Laborer<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Construction%20Laborer#trade-profile" aria-label="Open Day Work Calendar for Construction Laborer"><span>Construction Laborer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pipe%20Layer#trade-profile" aria-label="Open Day Work Calendar for Pipe Layer"><span>Pipe Layer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Construction%20Superintendent#trade-profile" aria-label="Open Day Work Calendar for Construction Superintendent"><span>Construction Superintendent<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Foreman#trade-profile" aria-label="Open Day Work Calendar for Foreman"><span>Foreman<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Safety%20Officer#trade-profile" aria-label="Open Day Work Calendar for Safety Officer"><span>Safety Officer<small>Safety · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Lineman#trade-profile" aria-label="Open Day Work Calendar for Lineman"><span>Lineman<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Journeyman%20Electrician#trade-profile" aria-label="Open Day Work Calendar for Journeyman Electrician"><span>Journeyman Electrician<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Sheet%20Metal%20Worker#trade-profile" aria-label="Open Day Work Calendar for Sheet Metal Worker"><span>Sheet Metal Worker<small>HVAC · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Insulator#trade-profile" aria-label="Open Day Work Calendar for Insulator"><span>Insulator<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Glazier#trade-profile" aria-label="Open Day Work Calendar for Glazier"><span>Glazier<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Painter#trade-profile" aria-label="Open Day Work Calendar for Painter"><span>Painter<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Drywall%20Installer#trade-profile" aria-label="Open Day Work Calendar for Drywall Installer"><span>Drywall Installer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Flooring%20Installer#trade-profile" aria-label="Open Day Work Calendar for Flooring Installer"><span>Flooring Installer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Mason#trade-profile" aria-label="Open Day Work Calendar for Mason"><span>Mason<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Bricklayer#trade-profile" aria-label="Open Day Work Calendar for Bricklayer"><span>Bricklayer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Scaffolder#trade-profile" aria-label="Open Day Work Calendar for Scaffolder"><span>Scaffolder<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Rigger#trade-profile" aria-label="Open Day Work Calendar for Rigger"><span>Rigger<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Machinist#trade-profile" aria-label="Open Day Work Calendar for Machinist"><span>Machinist<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=CNC%20Operator#trade-profile" aria-label="Open Day Work Calendar for CNC Operator"><span>CNC Operator<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Auto%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Auto Mechanic"><span>Auto Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Auto%20Body%20Technician#trade-profile" aria-label="Open Day Work Calendar for Auto Body Technician"><span>Auto Body Technician<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Tire%20Technician#trade-profile" aria-label="Open Day Work Calendar for Tire Technician"><span>Tire Technician<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Fleet%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Fleet Mechanic"><span>Fleet Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=CDL%20Driver#trade-profile" aria-label="Open Day Work Calendar for CDL Driver"><span>CDL Driver<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Delivery%20Driver#trade-profile" aria-label="Open Day Work Calendar for Delivery Driver"><span>Delivery Driver<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Warehouse%20Worker#trade-profile" aria-label="Open Day Work Calendar for Warehouse Worker"><span>Warehouse Worker<small>Logistics · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Material%20Handler#trade-profile" aria-label="Open Day Work Calendar for Material Handler"><span>Material Handler<small>Logistics · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Nursing%20Assistant%20(CNA)#trade-profile" aria-label="Open Day Work Calendar for Nursing Assistant (CNA)"><span>Nursing Assistant (CNA)<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Phlebotomist#trade-profile" aria-label="Open Day Work Calendar for Phlebotomist"><span>Phlebotomist<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Medical%20Assistant#trade-profile" aria-label="Open Day Work Calendar for Medical Assistant"><span>Medical Assistant<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Home%20Health%20Aide#trade-profile" aria-label="Open Day Work Calendar for Home Health Aide"><span>Home Health Aide<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Solar%20Installer#trade-profile" aria-label="Open Day Work Calendar for Solar Installer"><span>Solar Installer<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Wind%20Turbine%20Technician#trade-profile" aria-label="Open Day Work Calendar for Wind Turbine Technician"><span>Wind Turbine Technician<small>Energy · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Power%20Plant%20Operator#trade-profile" aria-label="Open Day Work Calendar for Power Plant Operator"><span>Power Plant Operator<small>Energy · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Water%20Treatment%20Operator#trade-profile" aria-label="Open Day Work Calendar for Water Treatment Operator"><span>Water Treatment Operator<small>Utilities · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Wastewater%20Operator#trade-profile" aria-label="Open Day Work Calendar for Wastewater Operator"><span>Wastewater Operator<small>Utilities · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Landscaper#trade-profile" aria-label="Open Day Work Calendar for Landscaper"><span>Landscaper<small>Grounds · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Tree%20Trimmer#trade-profile" aria-label="Open Day Work Calendar for Tree Trimmer"><span>Tree Trimmer<small>Grounds · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pest%20Control%20Technician#trade-profile" aria-label="Open Day Work Calendar for Pest Control Technician"><span>Pest Control Technician<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Custodian#trade-profile" aria-label="Open Day Work Calendar for Custodian"><span>Custodian<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Maintenance%20Technician#trade-profile" aria-label="Open Day Work Calendar for Maintenance Technician"><span>Maintenance Technician<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Building%20Engineer#trade-profile" aria-label="Open Day Work Calendar for Building Engineer"><span>Building Engineer<small>Facilities · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Locksmith#trade-profile" aria-label="Open Day Work Calendar for Locksmith"><span>Locksmith<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Fire%20Sprinkler%20Fitter#trade-profile" aria-label="Open Day Work Calendar for Fire Sprinkler Fitter"><span>Fire Sprinkler Fitter<small>Safety · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Elevator%20Technician#trade-profile" aria-label="Open Day Work Calendar for Elevator Technician"><span>Elevator Technician<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Garage%20Door%20Technician#trade-profile" aria-label="Open Day Work Calendar for Garage Door Technician"><span>Garage Door Technician<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Fence%20Installer#trade-profile" aria-label="Open Day Work Calendar for Fence Installer"><span>Fence Installer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Refrigeration%20Technician#trade-profile" aria-label="Open Day Work Calendar for Refrigeration Technician"><span>Refrigeration Technician<small>HVAC · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Aircraft%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Aircraft Mechanic"><span>Aircraft Mechanic<small>Aviation · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Avionics%20Technician#trade-profile" aria-label="Open Day Work Calendar for Avionics Technician"><span>Avionics Technician<small>Aviation · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Tile%20Setter#trade-profile" aria-label="Open Day Work Calendar for Tile Setter"><span>Tile Setter<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Cement%20Mason#trade-profile" aria-label="Open Day Work Calendar for Cement Mason"><span>Cement Mason<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Plasterer#trade-profile" aria-label="Open Day Work Calendar for Plasterer"><span>Plasterer<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Land%20Surveyor#trade-profile" aria-label="Open Day Work Calendar for Land Surveyor"><span>Land Surveyor<small>Construction · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Steamfitter#trade-profile" aria-label="Open Day Work Calendar for Steamfitter"><span>Steamfitter<small>Plumbing · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Gas%20Fitter#trade-profile" aria-label="Open Day Work Calendar for Gas Fitter"><span>Gas Fitter<small>Plumbing · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Industrial%20Electrician#trade-profile" aria-label="Open Day Work Calendar for Industrial Electrician"><span>Industrial Electrician<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Telecommunications%20Technician#trade-profile" aria-label="Open Day Work Calendar for Telecommunications Technician"><span>Telecommunications Technician<small>Electrical · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Boiler%20Operator#trade-profile" aria-label="Open Day Work Calendar for Boiler Operator"><span>Boiler Operator<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Chemical%20Plant%20Operator#trade-profile" aria-label="Open Day Work Calendar for Chemical Plant Operator"><span>Chemical Plant Operator<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Tool%20%26%20Die%20Maker#trade-profile" aria-label="Open Day Work Calendar for Tool &amp; Die Maker"><span>Tool &amp; Die Maker<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Metal%20Fabricator#trade-profile" aria-label="Open Day Work Calendar for Metal Fabricator"><span>Metal Fabricator<small>Industrial · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pipe%20Welder#trade-profile" aria-label="Open Day Work Calendar for Pipe Welder"><span>Pipe Welder<small>Welding · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Small%20Engine%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Small Engine Mechanic"><span>Small Engine Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Motorcycle%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Motorcycle Mechanic"><span>Motorcycle Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Marine%20Mechanic#trade-profile" aria-label="Open Day Work Calendar for Marine Mechanic"><span>Marine Mechanic<small>Automotive · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Bus%20Driver#trade-profile" aria-label="Open Day Work Calendar for Bus Driver"><span>Bus Driver<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Tow%20Truck%20Operator#trade-profile" aria-label="Open Day Work Calendar for Tow Truck Operator"><span>Tow Truck Operator<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Railroad%20Conductor#trade-profile" aria-label="Open Day Work Calendar for Railroad Conductor"><span>Railroad Conductor<small>Transport · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pile%20Driver%20Operator#trade-profile" aria-label="Open Day Work Calendar for Pile Driver Operator"><span>Pile Driver Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Paving%20Equipment%20Operator#trade-profile" aria-label="Open Day Work Calendar for Paving Equipment Operator"><span>Paving Equipment Operator<small>Heavy Equipment · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Continuous%20Miner%20Operator#trade-profile" aria-label="Open Day Work Calendar for Continuous Miner Operator"><span>Continuous Miner Operator<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Well%20Driller#trade-profile" aria-label="Open Day Work Calendar for Well Driller"><span>Well Driller<small>Mining · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Dental%20Assistant#trade-profile" aria-label="Open Day Work Calendar for Dental Assistant"><span>Dental Assistant<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Surgical%20Technologist#trade-profile" aria-label="Open Day Work Calendar for Surgical Technologist"><span>Surgical Technologist<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Pharmacy%20Technician#trade-profile" aria-label="Open Day Work Calendar for Pharmacy Technician"><span>Pharmacy Technician<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Emergency%20Medical%20Technician#trade-profile" aria-label="Open Day Work Calendar for Emergency Medical Technician"><span>Emergency Medical Technician<small>Healthcare Support · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Firefighter#trade-profile" aria-label="Open Day Work Calendar for Firefighter"><span>Firefighter<small>Safety · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Fire%20Alarm%20Technician#trade-profile" aria-label="Open Day Work Calendar for Fire Alarm Technician"><span>Fire Alarm Technician<small>Safety · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Hazmat%20Technician#trade-profile" aria-label="Open Day Work Calendar for Hazmat Technician"><span>Hazmat Technician<small>Safety · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Appliance%20Repair%20Technician#trade-profile" aria-label="Open Day Work Calendar for Appliance Repair Technician"><span>Appliance Repair Technician<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Barber#trade-profile" aria-label="Open Day Work Calendar for Barber"><span>Barber<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Line%20Cook#trade-profile" aria-label="Open Day Work Calendar for Line Cook"><span>Line Cook<small>Services · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+      <a class="trade" href="/day-work-calendar/?trade=Groundskeeper#trade-profile" aria-label="Open Day Work Calendar for Groundskeeper"><span>Groundskeeper<small>Grounds · Open calendar</small></span><span class="trade-arrow" aria-hidden="true">›</span></a>
+    </div>
     <div class="no-match" id="noMatch">No match among the 109 occupations listed. Email <a href="mailto:Gotmyresumeready@gmail.com">Gotmyresumeready@gmail.com</a> and ask Gruff directly.</div>
-    <p class="fineprint">All 109 occupations are listed — heavy equipment, construction, electrical, plumbing, HVAC, welding, mining, automotive, healthcare support, and many more. Every trade above is a live link: tap yours to open the Day Work Calendar with your trade filled in.</p>
+    <p class="fineprint">All 109 occupations are listed — heavy equipment, construction, electrical, plumbing, HVAC, welding, mining, automotive, healthcare support, and many more. Green dots identify working navigation links, not available job openings. Tap yours to open the Day Work Calendar with your trade filled in.</p>
   </section>
 
   <!-- GRUFF WALKS THE TRADES -->
@@ -823,50 +933,19 @@ make the first five seconds count.</div>
   });
 
   // ---- Trades grid + search ----
-  var trades = [
-    ['Carpenter','Construction'],['Electrician','Electrical'],['Welder','Welding'],['Plumber','Plumbing'],
-    ['Roofer','Construction'],['HVAC Technician','HVAC'],['Crane Operator','Heavy Equipment'],['Forklift Operator','Heavy Equipment'],
-    ['Diesel Mechanic','Automotive'],['Excavator Operator','Heavy Equipment'],['Concrete Finisher','Construction'],['Boilermaker','Industrial'],
-    ['Underground Miner','Mining'],['Truck Driver','Transport'],['Ironworker','Construction'],['Pipefitter','Plumbing'],
-    ['Millwright','Industrial'],['Heavy Equipment Operator','Heavy Equipment'],['Bulldozer Operator','Heavy Equipment'],['Grader Operator','Heavy Equipment'],
-    ['Loader Operator','Heavy Equipment'],['Driller','Mining'],['Bolter Operator','Mining'],['Surface Miner','Mining'],
-    ['Mine Laborer','Mining'],['Construction Laborer','Construction'],['Pipe Layer','Construction'],['Construction Superintendent','Construction'],
-    ['Foreman','Construction'],['Safety Officer','Safety'],['Lineman','Electrical'],['Journeyman Electrician','Electrical'],
-    ['Sheet Metal Worker','HVAC'],['Insulator','Construction'],['Glazier','Construction'],['Painter','Construction'],
-    ['Drywall Installer','Construction'],['Flooring Installer','Construction'],['Mason','Construction'],['Bricklayer','Construction'],
-    ['Scaffolder','Construction'],['Rigger','Industrial'],['Machinist','Industrial'],['CNC Operator','Industrial'],
-    ['Auto Mechanic','Automotive'],['Auto Body Technician','Automotive'],['Tire Technician','Automotive'],['Fleet Mechanic','Automotive'],
-    ['CDL Driver','Transport'],['Delivery Driver','Transport'],['Warehouse Worker','Logistics'],['Material Handler','Logistics'],
-    ['Nursing Assistant (CNA)','Healthcare Support'],['Phlebotomist','Healthcare Support'],['Medical Assistant','Healthcare Support'],['Home Health Aide','Healthcare Support'],
-    ['Solar Installer','Electrical'],['Wind Turbine Technician','Energy'],['Power Plant Operator','Energy'],['Water Treatment Operator','Utilities'],
-    ['Wastewater Operator','Utilities'],['Landscaper','Grounds'],['Tree Trimmer','Grounds'],['Pest Control Technician','Services'],
-    ['Custodian','Services'],['Maintenance Technician','Industrial'],['Building Engineer','Facilities'],['Locksmith','Services'],
-    ['Fire Sprinkler Fitter','Safety'],['Elevator Technician','Industrial'],['Garage Door Technician','Construction'],['Fence Installer','Construction'],
-    ['Refrigeration Technician','HVAC'],['Aircraft Mechanic','Aviation'],['Avionics Technician','Aviation'],['Tile Setter','Construction'],['Cement Mason','Construction'],['Plasterer','Construction'],['Land Surveyor','Construction'],['Steamfitter','Plumbing'],['Gas Fitter','Plumbing'],['Industrial Electrician','Electrical'],['Telecommunications Technician','Electrical'],['Boiler Operator','Industrial'],['Chemical Plant Operator','Industrial'],['Tool & Die Maker','Industrial'],['Metal Fabricator','Industrial'],['Pipe Welder','Welding'],['Small Engine Mechanic','Automotive'],['Motorcycle Mechanic','Automotive'],['Marine Mechanic','Automotive'],['Bus Driver','Transport'],['Tow Truck Operator','Transport'],['Railroad Conductor','Transport'],['Pile Driver Operator','Heavy Equipment'],['Paving Equipment Operator','Heavy Equipment'],['Continuous Miner Operator','Mining'],['Well Driller','Mining'],['Dental Assistant','Healthcare Support'],['Surgical Technologist','Healthcare Support'],['Pharmacy Technician','Healthcare Support'],['Emergency Medical Technician','Healthcare Support'],['Firefighter','Safety'],['Fire Alarm Technician','Safety'],['Hazmat Technician','Safety'],['Appliance Repair Technician','Services'],['Barber','Services'],['Line Cook','Services'],['Groundskeeper','Grounds']
-  ];
   var grid = document.getElementById('tradeGrid');
+  var tradeLinks = Array.from(grid.querySelectorAll('a.trade'));
   var noMatch = document.getElementById('noMatch');
-  function render(list){
-    grid.innerHTML = '';
-    list.forEach(function(t){
-      var d = document.createElement('a'); d.className = 'trade';
-      d.href = '/day-work-calendar/?trade=' + encodeURIComponent(t[0]);
-      d.title = 'Open the Day Work Calendar — ' + t[0];
-      d.setAttribute('aria-label', 'Open the Day Work Calendar with ' + t[0] + ' filled in as your trade');
-      d.innerHTML = '<span></span>';
-      var s = document.createElement('span');
-      s.appendChild(document.createTextNode(t[0]));
-      var sm = document.createElement('small'); sm.textContent = t[1];
-      s.appendChild(sm); d.appendChild(s); grid.appendChild(d);
-    });
-    noMatch.style.display = list.length ? 'none' : 'block';
-  }
-  render(trades);
   var search = document.getElementById('tradeSearch');
   search.addEventListener('input', function(){
-    var q = search.value.trim().toLowerCase();
-    if(!q){ render(trades); return; }
-    render(trades.filter(function(t){ return (t[0]+' '+t[1]).toLowerCase().indexOf(q) !== -1; }));
+    var query = search.value.trim().toLowerCase(), count=0;
+    tradeLinks.forEach(function(link){
+      var visible=link.textContent.toLowerCase().includes(query);
+      link.hidden=!visible;
+      if(visible)count++;
+    });
+    document.getElementById('tradeCount').textContent=count;
+    noMatch.style.display=count?'none':'block';
   });
 
   // ---- Resume builder ----
