@@ -121,8 +121,9 @@ footer a{color:var(--hivis)}
       <p class="muted" style="margin-top:10px">Holiday work pays double the tier rate: $30 / $40 / $52 per hour. Everything over 8 hours in a day is overtime — no exceptions. Special PPE: employer pays an extra $30/day bonus for the worker to provide it, or the employer provides it. Once a worker commits to a job, he has 24 hours to say he can't work it — after that, if he doesn't show, he pays that day's labor, or he finds and posts a replacement to take his position.</p>
     </div>
 
-    <div class="card">
+    <div class="card" id="trade-profile" tabindex="-1">
       <h2>Your tradesman profile</h2>
+      <p id="selectedTradeMessage" class="note" hidden></p>
       <p class="muted">Fill this in once. It's saved on this device and shown in the Workers list on the days you mark available. Companies pay you direct — Got MTA never touches your money.</p>
       <p style="margin-top:8px"><strong>Requirement:</strong> calendar workers must be <strong>1099</strong>, carry their own workers' comp waiver or coverage, and are liable for themselves.</p>
       <label for="f-name">Name</label>
@@ -289,9 +290,8 @@ function saveProfile(){
   var msg=document.getElementById('profileMsg');
   if(!p.name||!p.trade){msg.textContent='Name and trade are the minimum — fill those in and save again.';return;}
   store(LS_PROFILE,p);
-  msg.textContent='Saved, '+p.name+' — taking you back to the dashboard…';
+  msg.textContent='Saved, '+p.name+' — choose a date on the calendar and mark yourself available.';
   renderCal();
-  setTimeout(function(){window.location.href='/';},1500);
 }
 function val(id){return document.getElementById(id).value.trim();}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -312,7 +312,7 @@ function renderWorkers(){
   var p=profile();
   if(p){document.getElementById('f-name').value=p.name||'';document.getElementById('f-trade').value=p.trade||'';
     document.getElementById('f-location').value=p.location||'';document.getElementById('f-contact').value=p.contact||'';}
-  try{var qt=new URLSearchParams(window.location.search).get('trade');if(qt)document.getElementById('f-trade').value=qt;}catch(e){}
+  try{var qt=new URLSearchParams(window.location.search).get('trade');if(qt){document.getElementById('f-trade').value=qt;var status=document.getElementById('selectedTradeMessage');status.textContent='Selected trade: '+qt+'. Save your profile, then choose the days you can work.';status.hidden=false;}}catch(e){}
   renderCal();
 })();
 </script>
