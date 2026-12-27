@@ -67,6 +67,16 @@ footer{background:var(--ink);color:#e8e2d0;text-align:center;padding:22px 16px;f
 footer .line{color:var(--hivis);font-weight:800;font-size:17px}
 footer a{color:var(--hivis)}
 .empty{text-align:center;color:var(--muted);padding:18px 8px}
+
+.acctbar{font-size:15px}
+.modebar{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.modebtn{flex:1;padding:10px 6px;font-size:14px;font-weight:700;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer;min-width:200px}
+.modebtn.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.day.help{border:2px dashed var(--orange)}
+.day .hlp{font-size:10px;color:var(--orange);font-weight:800;display:block;margin-top:2px;line-height:1.15}
+.helpbtn{display:block;width:100%;padding:16px;font-size:18px;font-weight:800;border:none;border-radius:12px;background:#fff;color:var(--orange);border:3px solid var(--orange);cursor:pointer;margin-top:12px}
+.helpbtn.off{background:var(--orange);color:#fff}
+.syncmsg{font-size:13px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -86,6 +96,11 @@ footer a{color:var(--hivis)}
   </div>
 
   <div class="note"><strong>Preview:</strong> mark days on this device to see how it works. Companies cannot see or book you yet, and company checkout opens when shared booking is real.</div>
+  <div class="card acctbar" id="acctCard">
+    <h2>Member sign-in</h2>
+    <div id="acctBody"><p class="muted">Checking sign-in…</p></div>
+    <p class="muted syncmsg" id="syncMsg"></p>
+  </div>
 
   <div class="paybanner"><b>Same-day pay.</b> Employer posts the job, worker agrees, shift done = <b>paid that day</b>. No waiting on a payroll cycle.<br><b>Overtime:</b> everything over 8 hours in a day is overtime — no exceptions.<br><b>Special PPE:</b> employer pays an extra $30/day bonus for the worker to provide special PPE, or the employer provides it.<br><b>Commitment:</b> Once a worker commits to a job, he has 24 hours to say he can't work it — after that, if he doesn't show, he pays that day's labor, or he finds and posts a replacement to take his position.</div>
 
@@ -100,6 +115,12 @@ footer a{color:var(--hivis)}
       <div class="grid" id="calGrid"></div>
       <div class="legend"><span><span class="sw" style="background:#bfe8cc;border-color:var(--green)"></span>Federal holiday — 2× double time</span><span><span class="sw" style="background:#e6f4ea"></span>You're available</span></div>
       <div id="dayDetail"></div>
+      <div class="modebar">
+        <button type="button" id="modeWorkerBtn" class="modebtn active" onclick="setMode(false)">I'm a worker — mark days I'm available</button>
+        <button type="button" id="modeCompanyBtn" class="modebtn" onclick="setMode(true)">I'm a company — mark days I'm looking for help</button>
+      </div>
+      <p class="muted" id="modeNote">Worker mode: pick a day, then tap "Mark me available this day".</p>
+
     </div>
 
 
@@ -140,6 +161,17 @@ footer a{color:var(--hivis)}
       <label for="f-contact">Contact (email or phone)</label>
       <input id="f-contact" autocomplete="email" placeholder="How a company reaches you">
       <button class="savebtn" onclick="saveProfile()">Save my profile</button>
+      <label for="f-acctype">I am a</label>
+      <select id="f-acctype">
+        <option value="worker">Worker / tradesman</option>
+        <option value="company">Company — I hire workers</option>
+      </select>
+      <label for="f-pageurl">Your tradesman page URL (if you have one)</label>
+      <input id="f-pageurl" placeholder="The web address of your tradesman page">
+      <label style="font-weight:400"><input type="checkbox" id="f-ack1099" style="width:auto"> I work as a <strong>1099</strong> independent contractor.</label>
+      <label style="font-weight:400"><input type="checkbox" id="f-ackcomp" style="width:auto"> I carry my own workers' comp waiver or coverage, and I am liable for myself.</label>
+      <p class="muted">Workers: ticking both boxes is required before your profile and days can be shared with companies — that is the requirement already stated above. Your tradesman page URL is the page a company lands on when it taps one of your available days.</p>
+
       <p class="muted" id="profileMsg" style="margin-top:8px"></p>
     </div>
   </section>
@@ -186,6 +218,11 @@ footer a{color:var(--hivis)}
       <h2>Workers available</h2>
       <p class="muted">Tradespeople who marked days available on this device. As shared booking rolls out, every member who marks a day shows here for companies.</p>
       <div id="workerList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>Shared member board</h2>
+      <p class="muted">Members signed in across every device. Companies with a company membership see every available worker here; workers see their own shared days. A worker's name links to their tradesman page when they've added one to their profile.</p>
+      <div id="sharedBoard" style="margin-top:12px"><div class="empty">Sign in to see the shared board.</div></div>
     </div>
   </section>
 </main>
@@ -312,6 +349,331 @@ function renderWorkers(){
   try{var qt=new URLSearchParams(window.location.search).get('trade');if(qt){document.getElementById('f-trade').value=qt;var status=document.getElementById('selectedTradeMessage');status.textContent='Selected trade: '+qt+'. Save your profile, then choose the days you can work.';status.hidden=false;}}catch(e){}
   renderCal();
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+/* =====================================================================
+ * Got MTA Day Work Calendar — Phase 1 Supabase wiring (STAGING build).
+ *
+ * Layered on top of the page's original device-local script above:
+ * the original functions are wrapped, not replaced, so signed-out
+ * behaviour is exactly the live page's behaviour.
+ *
+ *  - Signed OUT: everything works as today — profile and days save in
+ *    localStorage on this device only, and the Member sign-in card says
+ *    plainly that shared booking needs sign-in.
+ *  - Signed IN: availability marks also save to the shared Supabase
+ *    `availability` table and load back from it (shared across devices);
+ *    the profile also saves to the shared `profiles` table; the Workers
+ *    tab gains a Shared member board read from Supabase (Row Level
+ *    Security decides what each account may see — workers see their own
+ *    rows, company/full members see every available worker).
+ *  - Company mode: a company member can flip the toggle and mark days
+ *    "looking for help". NOTE: there is no shared help-wanted table in
+ *    the Phase 1 schema yet, so those marks save on this device only
+ *    and are labelled as such (see README.md in this staging folder).
+ *  - A worker's name links to their tradesman page wherever the profile
+ *    carries a page URL (local profile field f-pageurl; the shared
+ *    `profiles` table needs a tradesman_url column for the shared board
+ *    to light up — see README.md).
+ *
+ * The publishable key below is safe in browser code: RLS guards every
+ * table. The Stripe secret key never appears in this page — paid/not
+ * paid is decided server-side by the stripe-access-check Edge Function.
+ * Values match ~/workspace/gotmta-calendar-phase1/js/config.js.
+ * ===================================================================== */
+var SUPABASE_URL = "https://nhdawmfzptqbqlyiqebt.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Mx3ynFWhPjkHH4kuaAk28g_Vdj7ZT_w";
+var LS_HELP = "gotmta_help_days";
+var sb = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+var sbUser = null;        // Supabase auth user, when signed in
+var sbAccessLevel = null; // access_cache level for sbUser, when known
+var companyMode = false;
+
+/* ---------- company "looking for help" days (device-local for now) --- */
+function helpDays() { return load(LS_HELP, []); }
+function setHelpDays(d) { store(LS_HELP, d); }
+function toggleHelpDay() {
+  var d = helpDays(), i = d.indexOf(selected);
+  if (i > -1) d.splice(i, 1); else d.push(selected);
+  d.sort(); setHelpDays(d); renderCal();
+}
+function setMode(company) {
+  companyMode = !!company;
+  document.getElementById("modeWorkerBtn").classList.toggle("active", !companyMode);
+  document.getElementById("modeCompanyBtn").classList.toggle("active", companyMode);
+  document.getElementById("modeNote").textContent = companyMode
+    ? "Company mode: pick a day, then tap \u201CLooking for help this day\u201D. Help-wanted marks save on this device for now \u2014 the shared company board is the next wiring step."
+    : "Worker mode: pick a day, then tap \u201CMark me available this day\u201D.";
+  renderCal();
+}
+function paintHelpDays() {
+  var help = helpDays();
+  if (!help.length) return;
+  var btns = document.querySelectorAll("#calGrid .day");
+  for (var i = 0; i < btns.length; i++) {
+    var m = /pickDay\('([^']+)'\)/.exec(btns[i].getAttribute("onclick") || "");
+    if (m && help.indexOf(m[1]) > -1) {
+      btns[i].classList.add("help");
+      var s = document.createElement("span");
+      s.className = "hlp"; s.textContent = "\uD83D\uDD0D looking for help";
+      btns[i].appendChild(s);
+    }
+  }
+}
+
+/* ---------- account card --------------------------------------------- */
+function renderAcctCard() {
+  var body = document.getElementById("acctBody");
+  if (!sbUser) {
+    body.innerHTML = '<p><strong>You are not signed in.</strong> Your profile and available days are saving on <strong>this device only</strong>. Shared booking \u2014 where companies see your days and can book you \u2014 needs sign-in.</p>'
+      + '<p style="margin-top:10px"><a class="apply" href="/member-sign-in/">Sign in</a></p>';
+    return;
+  }
+  body.innerHTML = '<p>Signed in as <strong>' + esc(sbUser.email || "") + '</strong>'
+    + (sbAccessLevel ? ' \u00B7 Membership level: <strong>' + esc(sbAccessLevel) + '</strong>' : '')
+    + '. Your available days now save to the <strong>shared board</strong> \u2014 companies can see them on any device.</p>'
+    + '<p style="margin-top:10px"><button type="button" class="modebtn" style="flex:none" onclick="sbSignOut()">Sign out</button></p>';
+}
+function setSyncMsg(t) {
+  var el = document.getElementById("syncMsg");
+  if (el) el.textContent = t || "";
+}
+function sbSignOut() {
+  if (!sb) return;
+  sb.auth.signOut().then(function () {
+    sbUser = null; sbAccessLevel = null;
+    renderAcctCard();
+    setSyncMsg("Signed out. Days you marked while signed in stay on the shared board.");
+    renderCal();
+  });
+}
+
+/* ---------- profile extras + Supabase profile sync -------------------- */
+function gatherExtras() {
+  return {
+    accountType: document.getElementById("f-acctype").value,
+    pageUrl: document.getElementById("f-pageurl").value.trim(),
+    ack1099: document.getElementById("f-ack1099").checked,
+    ackComp: document.getElementById("f-ackcomp").checked
+  };
+}
+function prefillExtras() {
+  var p = profile(); if (!p) return;
+  if (p.accountType) document.getElementById("f-acctype").value = p.accountType;
+  if (p.pageUrl) document.getElementById("f-pageurl").value = p.pageUrl;
+  document.getElementById("f-ack1099").checked = !!p.ack1099;
+  document.getElementById("f-ackcomp").checked = !!p.ackComp;
+}
+function saveProfileExtras() {
+  var p = profile(); if (!p) return; // original saveProfile() validates first
+  var x = gatherExtras();
+  p.accountType = x.accountType; p.pageUrl = x.pageUrl;
+  p.ack1099 = x.ack1099; p.ackComp = x.ackComp;
+  store(LS_PROFILE, p);
+  if (!sb || !sbUser) return;
+  var both = x.ack1099 && x.ackComp;
+  var row = {
+    user_id: sbUser.id,
+    email: sbUser.email,
+    account_type: x.accountType === "company" ? "company" : "worker",
+    display_name: p.name,
+    trade: p.trade || null,
+    location: p.location || null,
+    contact: p.contact || null,
+    is_1099: !!x.ack1099,
+    workers_comp_ack: !!x.ackComp,
+    ack_at: both ? new Date().toISOString() : null,
+    updated_at: new Date().toISOString()
+    /* tradesman page URL is kept in the on-device profile for now: the
+     * shared profiles table has no tradesman_url column yet (README). */
+  };
+  sb.from("profiles").upsert(row).then(function (res) {
+    var msg = document.getElementById("profileMsg");
+    if (res.error) {
+      setSyncMsg("Profile saved on this device, but the shared copy failed: " + res.error.message + " (Workers: both 1099 / workers'-comp boxes must be ticked for the shared board.)");
+    } else {
+      setSyncMsg("Profile saved to the shared board as " + sbUser.email + ".");
+      if (msg) msg.textContent += " Shared copy saved too.";
+    }
+  });
+}
+
+/* ---------- availability sync ---------------------------------------- */
+function syncDayToSupabase() {
+  if (!sb || !sbUser) return;
+  var isMine = days().indexOf(selected) > -1;
+  var op = isMine
+    ? sb.from("availability").upsert({ user_id: sbUser.id, day: selected })
+    : sb.from("availability").delete().eq("user_id", sbUser.id).eq("day", selected);
+  op.then(function (res) {
+    if (res.error) {
+      setSyncMsg("That day saved on this device, but not to the shared board: " + res.error.message + " (Shared days need a saved profile first \u2014 save your profile below, then tap the day again.)");
+    } else {
+      setSyncMsg(isMine ? "Day shared: companies can now see you on " + fmtDay(selected) + "." : "Day removed from the shared board.");
+    }
+  });
+}
+function loadSharedDays() {
+  if (!sb || !sbUser) return;
+  sb.from("availability").select("day").eq("user_id", sbUser.id).then(function (res) {
+    if (res.error) { setSyncMsg("Couldn't load your shared days: " + res.error.message); return; }
+    var shared = res.data.map(function (r) { return r.day; });
+    var merged = days().slice();
+    shared.forEach(function (d) { if (merged.indexOf(d) < 0) merged.push(d); });
+    merged.sort(); store(LS_DAYS, merged);
+    // Push any device-only days up so the shared board is complete.
+    var localOnly = merged.filter(function (d) { return shared.indexOf(d) < 0; });
+    if (localOnly.length) {
+      sb.from("availability").upsert(localOnly.map(function (d) { return { user_id: sbUser.id, day: d }; }))
+        .then(function (r2) {
+          if (r2.error) setSyncMsg("Some on-device days couldn't be shared yet \u2014 save your profile below first, then they'll sync.");
+        });
+    }
+    renderCal();
+  });
+}
+
+/* ---------- day detail extras ----------------------------------------- */
+function detailExtras() {
+  var box = document.getElementById("dayDetail");
+  if (!box) return;
+  if (companyMode) {
+    var big = box.querySelector(".bigbtn");
+    if (big) big.style.display = "none";
+    var isHelp = helpDays().indexOf(selected) > -1;
+    var b = document.createElement("button");
+    b.className = "helpbtn" + (isHelp ? " off" : "");
+    b.setAttribute("type", "button");
+    b.textContent = isHelp ? "\u2713 Looking for help this day \u2014 tap to remove" : "Looking for help this day";
+    b.onclick = toggleHelpDay;
+    box.appendChild(b);
+    var note = document.createElement("p");
+    note.className = "muted"; note.style.marginTop = "8px";
+    note.textContent = "Company help-wanted marks save on this device for now \u2014 the shared company board is the next wiring step.";
+    box.appendChild(note);
+  }
+  var info = document.createElement("div");
+  info.className = "muted"; info.style.marginTop = "10px"; info.id = "sharedDayInfo";
+  info.textContent = sbUser ? "Checking the shared board for this day\u2026" : "Sign in to see shared availability for this day.";
+  box.appendChild(info);
+  if (sbUser) fillSharedDayInfo(selected);
+}
+function workerLinkHtml(p, fallbackName) {
+  var name = esc((p && (p.display_name || p.name)) || fallbackName || "Worker");
+  var url = p && (p.tradesman_url || p.page_url || p.pageUrl);
+  if (url) return '<a href="' + esc(url) + '" target="_blank" rel="noopener"><b>' + name + '</b></a>';
+  return "<b>" + name + "</b>";
+}
+function fillSharedDayInfo(day) {
+  sb.from("availability")
+    .select("user_id, profiles(display_name, trade, location, contact, account_type)")
+    .eq("day", day)
+    .then(function (res) {
+      var info = document.getElementById("sharedDayInfo");
+      if (!info) return;
+      if (res.error) { info.textContent = "Shared board couldn't be read for this day: " + res.error.message; return; }
+      if (!res.data.length) { info.textContent = "Shared board: nobody has marked this day yet."; return; }
+      var html = "<strong>Shared board \u2014 available this day:</strong>";
+      res.data.forEach(function (r) {
+        var p = r.profiles || {};
+        html += '<div style="margin-top:6px">' + workerLinkHtml(p)
+          + (p.trade ? ' <span class="tag">' + esc(p.trade) + "</span>" : "")
+          + (r.user_id === sbUser.id ? ' <span class="muted">(you)</span>' : "")
+          + (p.location ? '<div>' + esc(p.location) + "</div>" : "")
+          + (p.contact ? "<div>Contact: " + esc(p.contact) + "</div>" : "")
+          + "</div>";
+      });
+      info.innerHTML = html;
+    });
+}
+
+/* ---------- shared member board (Workers tab) -------------------------- */
+function renderSharedBoard() {
+  var el = document.getElementById("sharedBoard");
+  if (!el) return;
+  if (!sbUser) {
+    el.innerHTML = '<div class="empty">Sign in to see the shared board.<br>Shared booking \u2014 every member, every device \u2014 needs sign-in.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="empty">Loading the shared board\u2026</div>';
+  var today = keyOf(new Date());
+  sb.from("availability")
+    .select("day, user_id, profiles(display_name, trade, location, contact, account_type)")
+    .gte("day", today)
+    .order("day", { ascending: true })
+    .then(function (res) {
+      if (res.error) { el.innerHTML = '<div class="empty">The shared board couldn\'t be read: ' + esc(res.error.message) + "</div>"; return; }
+      if (!res.data.length) { el.innerHTML = '<div class="empty">No shared days marked yet.<br>Mark a day on the Calendar tab and it shows here for signed-in members.</div>'; return; }
+      var byUser = {};
+      res.data.forEach(function (r) {
+        var k = r.user_id;
+        if (!byUser[k]) byUser[k] = { profile: r.profiles || {}, days: [] };
+        byUser[k].days.push(r.day);
+      });
+      var html = "";
+      Object.keys(byUser).forEach(function (k) {
+        var w = byUser[k], p = w.profile;
+        html += '<div class="worker">' + workerLinkHtml(p)
+          + (p.trade ? '<span class="tag">' + esc(p.trade) + "</span>" : "")
+          + (k === sbUser.id ? ' <span class="muted">(you)</span>' : "")
+          + (p.location ? '<div class="muted">' + esc(p.location) + "</div>" : "")
+          + (p.contact ? '<div class="muted">Contact: ' + esc(p.contact) + "</div>" : "")
+          + '<div style="margin-top:6px"><strong>Available:</strong><br>'
+          + w.days.map(fmtDay).join("<br>") + "</div></div>";
+      });
+      el.innerHTML = html;
+    });
+}
+function linkLocalWorker() {
+  var p = profile();
+  if (!p || !p.pageUrl) return;
+  var b = document.querySelector("#workerList .worker b");
+  if (b && !b.closest("a")) {
+    var a = document.createElement("a");
+    a.href = p.pageUrl; a.target = "_blank"; a.rel = "noopener";
+    b.parentNode.insertBefore(a, b); a.appendChild(b);
+  }
+}
+
+/* ---------- wrap the page's original functions ------------------------- */
+var _renderCal = renderCal, _renderDetail = renderDetail, _toggleDay = toggleDay,
+    _saveProfile = saveProfile, _renderWorkers = renderWorkers, _showTab = showTab;
+renderCal = function () { _renderCal(); paintHelpDays(); };
+renderDetail = function () { _renderDetail(); detailExtras(); };
+toggleDay = function () { _toggleDay(); syncDayToSupabase(); };
+saveProfile = function () { _saveProfile(); saveProfileExtras(); };
+renderWorkers = function () { _renderWorkers(); linkLocalWorker(); };
+showTab = function (t) { _showTab(t); if (t === "workers") renderSharedBoard(); };
+
+/* ---------- sign-in state ---------------------------------------------- */
+function onSignedIn(user) {
+  sbUser = user;
+  renderAcctCard();
+  sb.from("access_cache").select("level").eq("user_id", user.id).maybeSingle()
+    .then(function (res) {
+      if (res.data && res.data.level) { sbAccessLevel = res.data.level; renderAcctCard(); }
+    })
+    .catch(function () { /* level just stays blank */ });
+  loadSharedDays();
+}
+(function initPhase1() {
+  prefillExtras();
+  renderAcctCard();
+  renderCal(); // repaint with help-day marks + detail extras
+  if (!sb) { setSyncMsg("Shared board library didn't load \u2014 you're on this-device mode."); return; }
+  sb.auth.getSession().then(function (res) {
+    var s = res.data && res.data.session;
+    if (s && s.user) onSignedIn(s.user);
+  });
+  sb.auth.onAuthStateChange(function (_event, session) {
+    if (session && session.user) { if (!sbUser || sbUser.id !== session.user.id) onSignedIn(session.user); }
+    else if (sbUser) { sbUser = null; sbAccessLevel = null; renderAcctCard(); renderCal(); }
+  });
+})();
+
 </script>
 </body>
 </html>
