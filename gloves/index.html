@@ -20,14 +20,19 @@ h1{font-size:clamp(28px,6vw,44px);margin:26px 0 8px} p{color:#C7D0D6;font-size:1
 .price{color:#FFD60A;font-weight:900;font-size:26px;margin:0 auto 18px}
 a.btn{display:inline-block;background:#FFD60A;color:#16191C;font-weight:900;font-size:20px;padding:16px 30px;border-radius:10px;text-decoration:none}
 a.home{display:block;margin-top:22px;color:#FFD60A;font-weight:700} .tag{margin-top:30px;color:#8b98a1;font-size:14px}
-.disc{margin:26px auto 0;color:#8b98a1;font-size:13px;max-width:560px;line-height:1.5}</style>
+.disc{margin:26px auto 0;color:#8b98a1;font-size:13px;max-width:560px;line-height:1.5}.share{margin:24px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}.share span{color:#8b98a1;font-weight:700;font-size:15px}.share a,.share button{background:transparent;border:2px solid #FFD60A;color:#FFD60A;font-weight:800;font-size:15px;padding:9px 16px;border-radius:8px;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.2}</style>
 </head><body>
 <img src="/gloves.jpg" alt="Gruff the badger wearing heavy-duty work gloves, holding up both hands, a 12-pack box of gloves beside him">
 <h1>Work Gloves — 12 Pack</h1>
 <p class="price">$18.99</p>
 <p>Bare hands and rebar don't mix. A dozen pairs of protective work gloves, so there's always a fresh pair in the truck when a pair wears through.</p>
 <a class="btn" href="https://lasso.to/amazon/Htq22d8RNQ">Get it here →</a>
+<div class="share"><span>Share:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgotmta.com%2Fgloves%2F" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgotmta.com%2Fgloves%2F&amp;text=Work%20Gloves%20%E2%80%94%2012%20Pack%20%E2%80%94%20Got%20MTA" target="_blank" rel="noopener">X</a><button type="button" class="copybtn" data-copy="https://gotmta.com/gloves/">Copy Link</button><button type="button" class="nativebtn" data-url="https://gotmta.com/gloves/" data-title="Work Gloves — 12 Pack — Got MTA">Share&hellip;</button></div>
 <a class="home" href="https://gotmta.com/store">← More gear in Gruff's store</a>
 <p class="disc">As an affiliate, Got MTA earns a commission on qualifying purchases — at no extra cost to you.</p>
 <p class="tag">A safe worker is a better worker.</p>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){function done(){var o=b.textContent;b.textContent='Copied \u2713';setTimeout(function(){b.textContent=o;},1800);}var t=b.getAttribute('data-copy');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}});});
+document.querySelectorAll('.nativebtn').forEach(function(b){if(navigator.share){b.addEventListener('click',function(){navigator.share({title:b.getAttribute('data-title'),url:b.getAttribute('data-url')}).catch(function(){});});}else{b.style.display='none';}});
+</script>
 </body></html>

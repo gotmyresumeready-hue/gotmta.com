@@ -50,7 +50,7 @@ h1{font-size:clamp(30px,6vw,46px);margin:8px 0 10px;line-height:1.08}.lede{font-
 footer{margin-top:36px;border-top:2px solid var(--soft);padding-top:18px;color:var(--muted);font-size:14px}
 .home{font-weight:800;color:var(--orange);text-decoration:none}
 [hidden]{display:none!important}
-</style>
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 2px}.share span{font-weight:800;color:var(--muted);font-size:14.5px}.share a,.share button{background:transparent;border:2px solid var(--yellow);color:var(--ink);font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:8px;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.2}</style>
 </head>
 <body>
 <div style="padding:10px 16px 0;"><a href="https://www.gotmta.com/" aria-label="Back to dashboard" style="display:inline-block;background:#f5c518;color:#111;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;">&#8592; Back to Dashboard</a></div>
@@ -70,6 +70,7 @@ footer{margin-top:36px;border-top:2px solid var(--soft);padding-top:18px;color:v
       <a class="btn" href="https://gruffsmta.myshopify.com/">Shop Gruffs Safety Gear on Shopify &rarr;</a>
       <a class="btn alt" href="/store/">Browse the store</a>
     </div>
+    <div class="share"><span>Share:</span><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgotmta.com%2Fsafety-items%2F" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgotmta.com%2Fsafety-items%2F&amp;text=Safety%20Items%20%E2%80%94%20Gruff%20Approved%20%E2%80%94%20Got%20MTA" target="_blank" rel="noopener">X</a><button type="button" class="copybtn" data-copy="https://gotmta.com/safety-items/">Copy Link</button><button type="button" class="nativebtn" data-url="https://gotmta.com/safety-items/" data-title="Safety Items — Gruff Approved — Got MTA">Share&hellip;</button></div>
   </div>
   <div class="note"><p><strong>Affiliate disclosure:</strong> Some links on the product pages below are affiliate links. If you buy through them, Got MTA may earn a commission at no extra cost to you. Prices and availability can change at the seller &mdash; check the product page before you buy. Always follow the manufacturer&rsquo;s instructions and your site&rsquo;s safety rules for fit and use.</p></div>
   <div class="tools">
@@ -259,6 +260,10 @@ var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll
 q.addEventListener('input',function(){var v=q.value.trim().toLowerCase(),n=0;
 cards.forEach(function(c){var show=!v||c.dataset.name.indexOf(v)>-1;c.hidden=!show;if(show)n++;});
 count.textContent=n+' of 42 items shown';});
+</script>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){b.addEventListener('click',function(){function done(){var o=b.textContent;b.textContent='Copied \u2713';setTimeout(function(){b.textContent=o;},1800);}var t=b.getAttribute('data-copy');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(done);}else{var i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(i);done();}});});
+document.querySelectorAll('.nativebtn').forEach(function(b){if(navigator.share){b.addEventListener('click',function(){navigator.share({title:b.getAttribute('data-title'),url:b.getAttribute('data-url')}).catch(function(){});});}else{b.style.display='none';}});
 </script>
 </body>
 </html>
