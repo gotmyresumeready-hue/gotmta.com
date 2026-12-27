@@ -168,11 +168,17 @@ footer a{color:var(--hivis)}
       </select>
       <label for="f-pageurl">Your tradesman page URL (if you have one)</label>
       <input id="f-pageurl" placeholder="The web address of your tradesman page">
+      <label for="f-about">About you &#8212; experience, the work you do best (shows on your tradesman page)</label>
+      <textarea id="f-about" rows="3" placeholder="Years in the trade, the jobs you run, what you&#8217;re known for"></textarea>
+      <label for="f-skills">Skills &amp; certifications (shows on your tradesman page)</label>
+      <input id="f-skills" placeholder="e.g. MSHA, CDL, OSHA 30, stick / MIG welding">
+      <label style="font-weight:400"><input type="checkbox" id="f-public" style="width:auto"> <strong>Make my tradesman page public.</strong> With this on, your name, trade, location, skills, about text, and the contact above appear on your public Got MTA tradesman page, so companies can find you and contact you about work.</label>
       <label style="font-weight:400"><input type="checkbox" id="f-ack1099" style="width:auto"> I work as a <strong>1099</strong> independent contractor.</label>
       <label style="font-weight:400"><input type="checkbox" id="f-ackcomp" style="width:auto"> I carry my own workers' comp waiver or coverage, and I am liable for myself.</label>
       <p class="muted">Workers: ticking both boxes is required before your profile and days can be shared with companies — that is the requirement already stated above. Your tradesman page URL is the page a company lands on when it taps one of your available days.</p>
 
       <p class="muted" id="profileMsg" style="margin-top:8px"></p>
+      <p class="muted" id="tradesmanLink" style="margin-top:8px"></p>
     </div>
   </section>
 
@@ -223,6 +229,11 @@ footer a{color:var(--hivis)}
       <h2>Shared member board</h2>
       <p class="muted">Members signed in across every device. Companies with a company membership see every available worker here; workers see their own shared days. A worker's name links to their tradesman page when they've added one to their profile.</p>
       <div id="sharedBoard" style="margin-top:12px"><div class="empty">Sign in to see the shared board.</div></div>
+    </div>
+    <div class="card">
+      <h2>Companies looking for help</h2>
+      <p class="muted">Days companies marked &#8220;looking for help&#8221; in company mode. Signed in, those marks save to the shared board and show here &#8212; signed out, they save on the company&#8217;s device only. Booking is still off during the preview; this board is for seeing who needs hands, and when.</p>
+      <div id="sharedHelpBoard" style="margin-top:12px"><div class="empty">Sign in to see shared help-wanted days.</div></div>
     </div>
   </section>
 </main>
@@ -353,7 +364,7 @@ function renderWorkers(){
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 /* =====================================================================
- * Got MTA Day Work Calendar — Phase 1 Supabase wiring (STAGING build).
+ * Got MTA Day Work Calendar — Phase 1 Supabase wiring (live build).
  *
  * Layered on top of the page's original device-local script above:
  * the original functions are wrapped, not replaced, so signed-out
@@ -369,13 +380,18 @@ function renderWorkers(){
  *    Security decides what each account may see — workers see their own
  *    rows, company/full members see every available worker).
  *  - Company mode: a company member can flip the toggle and mark days
- *    "looking for help". NOTE: there is no shared help-wanted table in
- *    the Phase 1 schema yet, so those marks save on this device only
- *    and are labelled as such (see README.md in this staging folder).
+ *    "looking for help". Signed in, those marks also save to the shared
+ *    Supabase `help_wanted` table and show on the Workers tab's shared
+ *    help-wanted board (Row Level Security decides who sees what).
+ *    Signed out, help-wanted marks save on this device only and are
+ *    labelled as such.
  *  - A worker's name links to their tradesman page wherever the profile
- *    carries a page URL (local profile field f-pageurl; the shared
- *    `profiles` table needs a tradesman_url column for the shared board
- *    to light up — see README.md).
+ *    carries a page URL (local profile field f-pageurl, synced to the
+ *    shared `profiles.tradesman_url` column on a best-effort basis).
+ *  - The profile form's About / Skills / "make my tradesman page
+ *    public" fields save on-device and sync best-effort to the shared
+ *    profile; the public page at /tradesman/ reads them through the
+ *    public_tradesman_pages view once that view exists.
  *
  * The publishable key below is safe in browser code: RLS guards every
  * table. The Stripe secret key never appears in this page — paid/not
@@ -395,6 +411,11 @@ var companyMode = false;
 /* ---------- company "looking for help" days (device-local for now) --- */
 function helpDays() { return load(LS_HELP, []); }
 function setHelpDays(d) { store(LS_HELP, d); }
+function helpShareText() {
+  return sbUser
+    ? "You\u2019re signed in, so help-wanted marks also save to the shared board \u2014 signed-in members can see them on the Workers tab."
+    : "Signed out, help-wanted marks save on this device only \u2014 sign in to share them on the shared board.";
+}
 function toggleHelpDay() {
   var d = helpDays(), i = d.indexOf(selected);
   if (i > -1) d.splice(i, 1); else d.push(selected);
@@ -405,7 +426,7 @@ function setMode(company) {
   document.getElementById("modeWorkerBtn").classList.toggle("active", !companyMode);
   document.getElementById("modeCompanyBtn").classList.toggle("active", companyMode);
   document.getElementById("modeNote").textContent = companyMode
-    ? "Company mode: pick a day, then tap \u201CLooking for help this day\u201D. Help-wanted marks save on this device for now \u2014 the shared company board is the next wiring step."
+    ? "Company mode: pick a day, then tap \u201CLooking for help this day\u201D. " + helpShareText()
     : "Worker mode: pick a day, then tap \u201CMark me available this day\u201D.";
   renderCal();
 }
@@ -446,6 +467,7 @@ function sbSignOut() {
   sb.auth.signOut().then(function () {
     sbUser = null; sbAccessLevel = null;
     renderAcctCard();
+    renderTradesmanLink();
     setSyncMsg("Signed out. Days you marked while signed in stay on the shared board.");
     renderCal();
   });
@@ -456,6 +478,9 @@ function gatherExtras() {
   return {
     accountType: document.getElementById("f-acctype").value,
     pageUrl: document.getElementById("f-pageurl").value.trim(),
+    about: document.getElementById("f-about").value.trim(),
+    skills: document.getElementById("f-skills").value.trim(),
+    isPublic: document.getElementById("f-public").checked,
     ack1099: document.getElementById("f-ack1099").checked,
     ackComp: document.getElementById("f-ackcomp").checked
   };
@@ -464,6 +489,9 @@ function prefillExtras() {
   var p = profile(); if (!p) return;
   if (p.accountType) document.getElementById("f-acctype").value = p.accountType;
   if (p.pageUrl) document.getElementById("f-pageurl").value = p.pageUrl;
+  if (p.about) document.getElementById("f-about").value = p.about;
+  if (p.skills) document.getElementById("f-skills").value = p.skills;
+  document.getElementById("f-public").checked = !!p.isPublic;
   document.getElementById("f-ack1099").checked = !!p.ack1099;
   document.getElementById("f-ackcomp").checked = !!p.ackComp;
 }
@@ -471,8 +499,10 @@ function saveProfileExtras() {
   var p = profile(); if (!p) return; // original saveProfile() validates first
   var x = gatherExtras();
   p.accountType = x.accountType; p.pageUrl = x.pageUrl;
+  p.about = x.about; p.skills = x.skills; p.isPublic = x.isPublic;
   p.ack1099 = x.ack1099; p.ackComp = x.ackComp;
   store(LS_PROFILE, p);
+  renderTradesmanLink();
   if (!sb || !sbUser) return;
   var both = x.ack1099 && x.ackComp;
   var row = {
@@ -487,8 +517,9 @@ function saveProfileExtras() {
     workers_comp_ack: !!x.ackComp,
     ack_at: both ? new Date().toISOString() : null,
     updated_at: new Date().toISOString()
-    /* tradesman page URL is kept in the on-device profile for now: the
-     * shared profiles table has no tradesman_url column yet (README). */
+    /* Tradesman page URL / about / skills / public switch ride in a
+     * separate best-effort update (syncProfileExtras below), so this
+     * core upsert keeps working even before those columns exist. */
   };
   sb.from("profiles").upsert(row).then(function (res) {
     var msg = document.getElementById("profileMsg");
@@ -498,6 +529,7 @@ function saveProfileExtras() {
       setSyncMsg("Profile saved to the shared board as " + sbUser.email + ".");
       if (msg) msg.textContent += " Shared copy saved too.";
     }
+    syncProfileExtras();
   });
 }
 
@@ -536,6 +568,131 @@ function loadSharedDays() {
   });
 }
 
+/* ---------- help-wanted sync (shared board) ---------------------------- */
+function syncHelpDayToSupabase() {
+  if (!sb || !sbUser) return;
+  var isHelp = helpDays().indexOf(selected) > -1;
+  var op = isHelp
+    ? sb.from("help_wanted").upsert({ user_id: sbUser.id, day: selected })
+    : sb.from("help_wanted").delete().eq("user_id", sbUser.id).eq("day", selected);
+  op.then(function (res) {
+    if (res.error) {
+      setSyncMsg("That help-wanted day saved on this device, but not to the shared board: " + res.error.message + " (Shared marks need a saved profile first \u2014 save your profile below, then tap the day again.)");
+    } else {
+      setSyncMsg(isHelp ? "Help-wanted day shared \u2014 signed-in members can see it on the Workers tab." : "Help-wanted day removed from the shared board.");
+    }
+  });
+}
+function loadSharedHelpDays() {
+  if (!sb || !sbUser) return;
+  sb.from("help_wanted").select("day").eq("user_id", sbUser.id).then(function (res) {
+    if (res.error) return; /* board read errors surface on the Workers tab */
+    var shared = res.data.map(function (r) { return r.day; });
+    var merged = helpDays().slice();
+    shared.forEach(function (d) { if (merged.indexOf(d) < 0) merged.push(d); });
+    merged.sort(); setHelpDays(merged);
+    var localOnly = merged.filter(function (d) { return shared.indexOf(d) < 0; });
+    if (localOnly.length) {
+      sb.from("help_wanted").upsert(localOnly.map(function (d) { return { user_id: sbUser.id, day: d }; }))
+        .then(function () { /* failures surface when a day is tapped */ });
+    }
+    renderCal();
+  });
+}
+
+/* ---------- shared help-wanted board (Workers tab) ---------------------- */
+function renderSharedHelpBoard() {
+  var el = document.getElementById("sharedHelpBoard");
+  if (!el) return;
+  if (!sbUser) {
+    el.innerHTML = '<div class="empty">Sign in to see shared help-wanted days.<br>Companies mark the days they need hands in company mode on the Calendar tab.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="empty">Loading shared help-wanted days\u2026</div>';
+  var today = keyOf(new Date());
+  sb.from("help_wanted")
+    .select("day, user_id, profiles(display_name, trade, location, contact, account_type)")
+    .gte("day", today)
+    .order("day", { ascending: true })
+    .then(function (res) {
+      if (res.error) { el.innerHTML = '<div class="empty">The shared help-wanted board couldn\'t be read: ' + esc(res.error.message) + "</div>"; return; }
+      if (!res.data.length) { el.innerHTML = '<div class="empty">No companies have marked help-wanted days yet.<br>Companies: use company mode on the Calendar tab to mark the days you need hands.</div>'; return; }
+      var byUser = {};
+      res.data.forEach(function (r) {
+        if (!byUser[r.user_id]) byUser[r.user_id] = { profile: r.profiles || {}, days: [] };
+        byUser[r.user_id].days.push(r.day);
+      });
+      var html = "";
+      Object.keys(byUser).forEach(function (k) {
+        var w = byUser[k], pf = w.profile;
+        html += '<div class="worker">' + workerLinkHtml(pf)
+          + (pf.trade ? '<span class="tag">' + esc(pf.trade) + "</span>" : "")
+          + (k === sbUser.id ? ' <span class="muted">(you)</span>' : "")
+          + (pf.location ? '<div class="muted">' + esc(pf.location) + "</div>" : "")
+          + (pf.contact ? '<div class="muted">Contact: ' + esc(pf.contact) + "</div>" : "")
+          + '<div style="margin-top:6px"><strong>Looking for help:</strong><br>'
+          + w.days.map(fmtDay).join("<br>") + "</div></div>";
+      });
+      el.innerHTML = html;
+    });
+}
+
+/* ---------- tradesman page extras (best-effort shared sync) ------------- */
+function syncProfileExtras() {
+  if (!sb || !sbUser) return;
+  var p = profile(); if (!p) return;
+  var x = {
+    tradesman_url: p.pageUrl || null,
+    about: p.about || null,
+    skills: p.skills || null,
+    public_page: !!p.isPublic,
+    updated_at: new Date().toISOString()
+  };
+  sb.from("profiles").update(x).eq("user_id", sbUser.id).then(function (res) {
+    if (!res.error) renderTradesmanLink();
+    /* If the tradesman-page columns aren't in the database yet, this
+     * fails quietly \u2014 the values stay saved on this device. */
+  });
+}
+function loadSharedProfile() {
+  if (!sb || !sbUser) return;
+  sb.from("profiles")
+    .select("display_name, trade, location, contact, account_type, tradesman_url, about, skills, public_page")
+    .eq("user_id", sbUser.id).maybeSingle()
+    .then(function (res) {
+      if (res.error || !res.data) { renderTradesmanLink(); return; }
+      var d = res.data, p = profile() || {}, changed = false;
+      function fill(key, val) { if (val && !p[key]) { p[key] = val; changed = true; } }
+      fill("name", d.display_name); fill("trade", d.trade); fill("location", d.location);
+      fill("contact", d.contact); fill("pageUrl", d.tradesman_url);
+      fill("about", d.about); fill("skills", d.skills);
+      if (d.account_type && !p.accountType) { p.accountType = d.account_type; changed = true; }
+      if (d.public_page && !p.isPublic) { p.isPublic = true; changed = true; }
+      if (changed) {
+        store(LS_PROFILE, p);
+        document.getElementById("f-name").value = p.name || "";
+        document.getElementById("f-trade").value = p.trade || "";
+        document.getElementById("f-location").value = p.location || "";
+        document.getElementById("f-contact").value = p.contact || "";
+        prefillExtras();
+      }
+      renderTradesmanLink();
+    });
+}
+function renderTradesmanLink() {
+  var el = document.getElementById("tradesmanLink");
+  if (!el) return;
+  var p = profile();
+  if (sbUser && p && p.isPublic) {
+    var url = "https://gotmta.com/tradesman/?id=" + sbUser.id;
+    el.innerHTML = 'Your tradesman page: <a href="' + url + '" target="_blank" rel="noopener">' + url + '</a><br>That page is your resume \u2014 it shows the name, trade, location, skills, about, and contact from this profile to anyone who has the link.';
+  } else if (sbUser) {
+    el.textContent = "Want a public tradesman page? Tick \u201CMake my tradesman page public\u201D above and save \u2014 your page address shows here.";
+  } else {
+    el.textContent = "";
+  }
+}
+
 /* ---------- day detail extras ----------------------------------------- */
 function detailExtras() {
   var box = document.getElementById("dayDetail");
@@ -552,7 +709,7 @@ function detailExtras() {
     box.appendChild(b);
     var note = document.createElement("p");
     note.className = "muted"; note.style.marginTop = "8px";
-    note.textContent = "Company help-wanted marks save on this device for now \u2014 the shared company board is the next wiring step.";
+    note.textContent = helpShareText();
     box.appendChild(note);
   }
   var info = document.createElement("div");
@@ -646,7 +803,9 @@ renderDetail = function () { _renderDetail(); detailExtras(); };
 toggleDay = function () { _toggleDay(); syncDayToSupabase(); };
 saveProfile = function () { _saveProfile(); saveProfileExtras(); };
 renderWorkers = function () { _renderWorkers(); linkLocalWorker(); };
-showTab = function (t) { _showTab(t); if (t === "workers") renderSharedBoard(); };
+showTab = function (t) { _showTab(t); if (t === "workers") { renderSharedBoard(); renderSharedHelpBoard(); } };
+var _toggleHelpDay = toggleHelpDay;
+toggleHelpDay = function () { _toggleHelpDay(); syncHelpDayToSupabase(); };
 
 /* ---------- sign-in state ---------------------------------------------- */
 function onSignedIn(user) {
@@ -658,9 +817,13 @@ function onSignedIn(user) {
     })
     .catch(function () { /* level just stays blank */ });
   loadSharedDays();
+  loadSharedHelpDays();
+  loadSharedProfile();
+  renderTradesmanLink();
 }
 (function initPhase1() {
   prefillExtras();
+  renderTradesmanLink();
   renderAcctCard();
   renderCal(); // repaint with help-day marks + detail extras
   if (!sb) { setSyncMsg("Shared board library didn't load \u2014 you're on this-device mode."); return; }
