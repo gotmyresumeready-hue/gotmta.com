@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post a Job — Got MTA | Making Trades Autonomously</title>
+<meta name="description" content="Companies: send Gruff your day-work posting. Every posting is reviewed by Gruff and placed on the Got MTA Day Work Calendar. No application fees for workers — ever. A safe worker is a better worker.">
+<style>
+:root{--hivis:#f5c400;--orange:#e85d04;--ink:#141414;--paper:#fffdf5;--muted:#5a5548;--line:#e5ddc4;--green:#1d7a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+header{background:var(--ink);color:#fff;padding:18px 16px 14px;border-bottom:6px solid var(--hivis)}
+header .brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--hivis);font-weight:700}
+header h1{font-size:28px;line-height:1.1;margin:4px 0}
+header p{color:#e8e2d0;font-size:15px}
+header a{color:var(--hivis)}
+main{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h2{font-size:20px;margin-bottom:6px}
+.card h3{font-size:17px;margin:12px 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.note{background:#fff8db;border:1px dashed #c9a227;border-radius:10px;padding:12px;font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:700;margin:12px 0 4px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;font-size:16px;border:1.5px solid #bbb;border-radius:10px;background:#fff;font:inherit}
+textarea{min-height:110px;resize:vertical}
+.savebtn{display:block;width:100%;padding:14px;font-size:17px;font-weight:800;border:none;border-radius:12px;background:var(--ink);color:var(--hivis);cursor:pointer;margin-top:16px}
+.apply{display:inline-block;margin-top:10px;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:10px}
+footer{background:var(--ink);color:#e8e2d0;text-align:center;padding:22px 16px;font-size:15px}
+footer .line{color:var(--hivis);font-weight:800;font-size:17px}
+footer a{color:var(--hivis)}
+.steps{margin:8px 0 0 20px}
+.steps li{margin-bottom:6px}
+.err{color:#b00020;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<div style="padding:10px 16px 0;"><a href="https://www.gotmta.com/" aria-label="Back to dashboard" style="display:inline-block;background:#f5c518;color:#111;font-weight:700;text-decoration:none;padding:10px 18px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:16px;">&#8592; Back to Dashboard</a></div>
+
+<header>
+  <div class="brand">🦡 GotMTA.com • Gruff Badger</div>
+  <h1>Post a Job</h1>
+  <p>For companies. Need hands for a day, a week, a hitch? Send Gruff the details below.<br>
+  <strong>A safe worker is a better worker.</strong></p>
+</header>
+<main>
+  <div class="note"><strong>How this works:</strong> this form sends your posting to Gruff by email — nothing posts itself. Gruff reviews every posting, places it on the <a href="https://gotmta.com/day-work-calendar/">Day Work Calendar</a>, and replies to you by email. Workers never pay an application fee — ever.</div>
+
+  <div class="card">
+    <h2>Your posting</h2>
+    <ol class="steps">
+      <li>Fill in the form — every field.</li>
+      <li>Hit the button. It opens your email app with the posting addressed to Gruff, ready to send.</li>
+      <li>Press send in your mail app. Gruff takes it from there and answers by email.</li>
+    </ol>
+
+    <label for="j-company">Company name</label>
+    <input id="j-company" autocomplete="organization" placeholder="Your company">
+
+    <label for="j-contact">Contact name</label>
+    <input id="j-contact" autocomplete="name" placeholder="Who Gruff should talk to">
+
+    <label for="j-email">Contact email</label>
+    <input id="j-email" type="email" autocomplete="email" placeholder="you@company.com — Gruff replies here">
+
+    <label for="j-trades">Trade(s) needed</label>
+    <input id="j-trades" placeholder="Welder, operator, laborer, mechanic…">
+
+    <label for="j-location">Location</label>
+    <input id="j-location" placeholder="City, state — and site or yard if it matters">
+
+    <label for="j-dates">Dates / days needed</label>
+    <input id="j-dates" placeholder="e.g. Dec 30 – Jan 3, weekdays only">
+
+    <label for="j-shift">Shift hours</label>
+    <input id="j-shift" placeholder="e.g. 6:00a – 6:00p, 12-hour shifts">
+
+    <label for="j-pay">Pay rate offered</label>
+    <input id="j-pay" placeholder="e.g. $26/hr">
+    <p class="muted" style="margin-top:6px">Day-work tiers on this calendar: $15/hr general labor (hand tools / small equipment only) • $20/hr small equipment such as forklifts (worker must show approved / trained) • $26/hr heavy equipment operator. Federal holidays pay double the tier rate, and everything over 8 hours in a day is overtime — no exceptions.</p>
+
+    <label for="j-ppe">PPE provided?</label>
+    <select id="j-ppe">
+      <option value="">Choose one…</option>
+      <option value="Yes — company provides PPE">Yes — we provide PPE</option>
+      <option value="No — worker provides special PPE (add the $30/day bonus)">No — worker provides special PPE (add the $30/day bonus)</option>
+    </select>
+
+    <label for="j-desc">Job description</label>
+    <textarea id="j-desc" placeholder="The work, the site, what a good hand needs to bring, anything else Gruff should know."></textarea>
+
+    <button class="savebtn" type="button" onclick="submitJob()">Send posting to Gruff</button>
+    <p class="err" id="formMsg"></p>
+    <p class="muted" style="margin-top:8px">No account and no checkout on this page — the button just puts your posting in front of Gruff by email.</p>
+  </div>
+
+  <div class="card" id="confirmCard" style="display:none">
+    <h2>One more tap: press send in your mail app</h2>
+    <p>Your email app should now be open with this posting addressed to <strong>abe@gotmta.com</strong>. Press <strong>send</strong> there and it's on its way to Gruff. Nothing is posted yet — Gruff reviews every posting, places it on the Day Work Calendar, and replies to your contact email.</p>
+    <p style="margin-top:10px"><strong>If no email opened:</strong> send the same details yourself to <a href="mailto:abe@gotmta.com">abe@gotmta.com</a> — company, contact, trade, location, dates, shift, pay, PPE, and a short description — or tap below to try opening the email again.</p>
+    <a class="apply" id="againLink" href="mailto:abe@gotmta.com">Open the email again</a>
+    <h3>What you're sending</h3>
+    <p id="sentSummary" style="white-space:pre-wrap"></p>
+  </div>
+
+  <div class="card">
+    <h2>Before you send — how day work runs here</h2>
+    <p style="margin-top:8px"><strong>Same-day pay:</strong> you post, the worker agrees, the shift gets done — they're paid that day. No waiting on a payroll cycle.</p>
+    <p style="margin-top:8px"><strong>Overtime:</strong> everything over 8 hours in a day is overtime — no exceptions.</p>
+    <p style="margin-top:8px"><strong>Holiday rule:</strong> every federal holiday, temp workers hired through this calendar are paid double time (2×) — regardless. Holidays are highlighted green on the calendar.</p>
+    <p style="margin-top:8px"><strong>Special PPE:</strong> pay an extra $30/day bonus for the worker to provide special PPE, or provide it yourself.</p>
+    <p style="margin-top:8px"><strong>Commitment rule:</strong> once a worker commits to a job, he has 24 hours to say he can't work it — after that, if he doesn't show, he pays that day's labor, or he finds and posts a replacement to take his position.</p>
+    <p style="margin-top:8px"><strong>Worker requirement:</strong> calendar workers must be <strong>1099</strong>, carry their own workers' comp waiver or coverage, and are liable for themselves. Companies pay workers direct — Got MTA never touches the worker's money.</p>
+    <p style="margin-top:12px"><a href="https://gotmta.com/day-work-calendar/">See the Day Work Calendar →</a></p>
+  </div>
+</main>
+<footer>
+  <div class="line">Safety ain't optional, genius.</div>
+  <p>Making Trades Autonomously • <a href="https://www.gotmta.com">gotmta.com</a><br>A safe worker is a better worker.</p>
+</footer>
+<script>
+function val(id){return document.getElementById(id).value.trim();}
+function submitJob(){
+  var req=[
+    ['j-company','company name'],
+    ['j-contact','contact name'],
+    ['j-email','contact email'],
+    ['j-trades','trade(s) needed'],
+    ['j-location','location'],
+    ['j-dates','dates / days needed'],
+    ['j-shift','shift hours'],
+    ['j-pay','pay rate offered'],
+    ['j-ppe','whether PPE is provided'],
+    ['j-desc','job description']
+  ];
+  var missing=[];
+  req.forEach(function(r){if(!val(r[0]))missing.push(r[1]);});
+  var email=val('j-email');
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))missing.push('a valid contact email');
+  var msg=document.getElementById('formMsg');
+  if(missing.length){
+    msg.textContent='Almost there — still need: '+missing.join(', ')+'. Fill those in and hit the button again.';
+    return;
+  }
+  msg.textContent='';
+  var lines=[
+    'Company: '+val('j-company'),
+    'Contact name: '+val('j-contact'),
+    'Contact email: '+email,
+    'Trade(s) needed: '+val('j-trades'),
+    'Location: '+val('j-location'),
+    'Dates / days needed: '+val('j-dates'),
+    'Shift hours: '+val('j-shift'),
+    'Pay rate offered: '+val('j-pay'),
+    'PPE provided: '+val('j-ppe'),
+    '',
+    'Job description:',
+    val('j-desc')
+  ];
+  var subject='Job posting — '+val('j-company')+' — '+val('j-trades');
+  var href='mailto:abe@gotmta.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('againLink').href=href;
+  document.getElementById('sentSummary').textContent=lines.join('\n');
+  var card=document.getElementById('confirmCard');
+  card.style.display='block';
+  window.location.href=href;
+  card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
